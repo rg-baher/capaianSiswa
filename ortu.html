@@ -31,6 +31,7 @@ window.RG_API = 'https://script.google.com/macros/s/AKfycbx_ZJYpmY3LHuJmJzXulUor
     });
   }
   window.google = { script: { run: mk(null, null) } };
+  window.RG_GH = true;
 })();
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -541,7 +542,7 @@ async function pickKid(id){
 function setKid(id,d){S.id=id;D=prep(d);S.tab='rs';S.sc={rs:'m',kh:'w',dr:'w'};S.ne=null;S.mon='';if(D.weeks.length){S.wk=curW().i;S.hd=D.today}ST.set('rg_kid',id);show();render()}
 async function reload(){busy(true,'Memuat ulang...');try{const keep=JSON.stringify([S.tab,S.sc,S.mon,S.wk,S.hd]);D=prep(await call('parentData',S.p,S.pin,S.id));const k=JSON.parse(keep);S.tab=k[0];S.sc=k[1];S.mon=k[2];S.wk=k[3];S.hd=k[4];render(true)}catch(e){alert(e.message)}finally{busy(false)}}
 function show(){$('#login').hidden=true;$('#app').hidden=false}
-function logout(){ST.del('rg_ortu');ST.del('rg_kid');D=null;S={p:'',pin:'',kids:[],id:'',tab:'rs',sc:{rs:'m',kh:'w',dr:'w'},mon:'',wk:null,hd:null};$('#app').hidden=true;$('#login').hidden=false;$('#pn').value=''}
+function logout(){ST.del('rg_ortu');ST.del('rg_kid');if(window.RG_GH){location.href='index.html';return}D=null;S={p:'',pin:'',kids:[],id:'',tab:'rs',sc:{rs:'m',kh:'w',dr:'w'},mon:'',wk:null,hd:null};$('#app').hidden=true;$('#login').hidden=false;$('#pn').value=''}
 function menu(on){$('#mn').hidden=!on;$('#mb').hidden=!on;$('#mm').setAttribute('aria-expanded',on?'true':'false')}
 $('#mm').onclick=()=>menu($('#mn').hidden);$('#mb').onclick=()=>menu(false);
 $('#lo').onclick=()=>{menu(false);logout()};
@@ -555,7 +556,7 @@ async function login(p,pin,auto){
   if($('#rm').checked||auto)ST.set('rg_ortu',JSON.stringify({p,pin}));else ST.del('rg_ortu');
   if(r.data)setKid(r.kids[0].id,r.data);
   else{const last=ST.get('rg_kid'),k=r.kids.filter(x=>x.id===last)[0];if(k&&auto)await pickKid(k.id);else{S.tab='pick';D=null;show();render()}}
- }catch(e){if(auto){ST.del('rg_ortu');$('#login').hidden=false}$('#er').textContent=e.message}
+ }catch(e){if(auto){ST.del('rg_ortu');if(window.RG_GH){location.replace('index.html');return}$('#login').hidden=false}$('#er').textContent=e.message}
  finally{busy(false);$('#lb').disabled=false}
 }
 $('#lf').onsubmit=e=>{e.preventDefault();login($('#ph').value,$('#pn').value,false)};
@@ -565,5 +566,7 @@ $('#sp').onclick=()=>{const i=$('#pn'),h=i.type==='password';i.type=h?'text':'pa
 function theme(t){document.documentElement.dataset.t=t;$('#th').innerHTML=svg(t==='dark'?'sun':'moon',18)+(t==='dark'?'Mode terang':'Mode gelap');ST.set('rg_theme',t)}
 $('#th').onclick=()=>{theme(document.documentElement.dataset.t==='dark'?'light':'dark');menu(false)};
 theme(ST.get('rg_theme')==='light'?'light':'dark');
-try{const s=JSON.parse(ST.get('rg_ortu')||'null');if(s&&s.p&&s.pin){$('#ph').value=s.p;login(s.p,s.pin,true)}}catch(e){}
+if(window.RG_GH)$('#login').style.display='none'; /* di GitHub, login lewat halaman awal (index.html) */
+let _sv=null;try{_sv=JSON.parse(ST.get('rg_ortu')||'null')}catch(e){}
+if(_sv&&_sv.p&&_sv.pin){$('#ph').value=_sv.p;login(_sv.p,_sv.pin,true)}else if(window.RG_GH)location.replace('index.html');
 </script></body></html>
