@@ -478,7 +478,7 @@ function ldEnd(ok){clearInterval(lt);if(ok){setBar(100,'Selesai');setTimeout(()=
 $('#lf').onsubmit=async e=>{e.preventDefault();$('#err').textContent='';$('#lb').disabled=true;ldStart();
  try{const pw=$('#pw').value;D=await load(pw);ss.set(pw);setBar(97,'Menyusun tampilan');await new Promise(r=>setTimeout(r,30));start();ldEnd(true)}
  catch(x){ldEnd(false);$('#app').hidden=true;$('#login').hidden=false;$('#err').textContent=x&&x.message?x.message:String(x)}$('#lb').disabled=false};
-$('#lo').onclick=()=>{ss.del();location.reload()};
+$('#lo').onclick=()=>{ss.del();try{localStorage.removeItem('rg_role')}catch(e){}if(location.hash)history.replaceState(null,'',location.pathname+location.search);location.reload()};
 $('#rf').onclick=async()=>{ldStart();try{D=await load(ss.get(),1);setBar(97,'Menyusun tampilan');await new Promise(r=>setTimeout(r,30));start(true);ldEnd(true)}catch(x){ldEnd(false);toast(x&&x.message?x.message:String(x))}};
 
 function start(keep){
