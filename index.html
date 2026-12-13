@@ -385,9 +385,9 @@ header .top small{color:#b8c3d6}
 #app header .btn{border-top-color:rgba(255,255,255,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 3px 0 rgba(0,0,0,.45),0 7px 12px -2px rgba(0,0,0,.45);transition:transform .12s,box-shadow .12s}
 #app header .btn:active{transform:translateY(2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 1px 0 rgba(0,0,0,.45)}
 .logo{font-size:13px;letter-spacing:.4px;font-weight:800}
-.rtabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;margin:0 0 16px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14)}
+.rtabs{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:6px;padding:5px;margin:0 0 16px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14)}
 .rtabs[hidden],#ph[hidden],#pn[hidden],#pw[hidden]{display:none}
-.rtabs button{border:0;padding:10px 8px;border-radius:10px;background:transparent;color:#b8c3d6;font:inherit;font-weight:800;font-size:14px;cursor:pointer;transition:background .15s,color .15s}
+.rtabs button{border:0;padding:10px 6px;border-radius:10px;background:transparent;color:#b8c3d6;font:inherit;font-weight:800;font-size:13px;white-space:nowrap;cursor:pointer;transition:background .15s,color .15s}
 .rtabs button.on{background:rgba(255,255,255,.20);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 3px 10px rgba(0,0,0,.25)}
 .rplk{display:inline-block;padding:5px 11px;border-radius:999px;font-weight:800;font-size:12px;color:#fff;text-decoration:none;white-space:nowrap;background:linear-gradient(135deg,#3b82f6,#2dd4bf);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 2px 0 rgba(0,0,0,.35)}.rprow{cursor:pointer}#nm tbody tr:hover{background:rgba(255,255,255,.10)}
 /* ===== TEMA (variabel warna) ===== */
@@ -502,7 +502,7 @@ html[data-th=terang] .rplk,html[data-th=terang] .rpl{background:linear-gradient(
 
 <section id="login"><form class="lbox" id="lf">
 <div class="logo">BAHER</div><h1>Monitoring Akademik</h1><p>Ruangguru Makassar - Hertasning</p>
-<div class="rtabs" id="rt" hidden><button type="button" data-r="ortu" class="on">Orang Tua</button><button type="button" data-r="mentor">Student Mentor</button></div>
+<div class="rtabs" id="rt" hidden><button type="button" data-r="ortu" class="on">Orang Tua</button><button type="button" data-r="mentor">Student Mentor</button><button type="button" data-r="admin">Admin</button></div>
 <input id="ph" type="tel" inputmode="tel" placeholder="Nomor HP yang terdaftar" autocomplete="tel" hidden>
 <input id="pn" type="password" inputmode="numeric" placeholder="PIN dari admin" autocomplete="current-password" hidden>
 <input id="pw" type="password" placeholder="Masukkan password" autocomplete="current-password" required>
@@ -570,16 +570,15 @@ let D,WK,AW,DW,DS,AD,yest,tab='att',lvl='kelas',F={m:'',w:'',k:'',q:''},ch={};
 
 const load=(pw,r)=>new Promise((ok,no)=>{
  if(typeof google==='undefined'||!google.script||!google.script.run)return no(new Error('Koneksi Google Apps Script tidak tersedia.'));
- google.script.run
-  .withSuccessHandler(s=>{
+ const mt=/^M\u0001([^\u0001]*)\u0001([\s\S]*)$/.exec(String(pw||''));
+ const run=google.script.run.withSuccessHandler(s=>{
    try{
     const d=typeof s==='string'?JSON.parse(s):s;
     if(!d||!Array.isArray(d.stu)||!Array.isArray(d.weeks))return no(new Error('Format data dari server tidak valid atau kosong.'));
     ok(d);
    }catch(e){no(new Error('Gagal membaca data dari server: '+e.message))}
-  })
-  .withFailureHandler(e=>no(new Error(String(e&&e.message||e).replace(/^Error:\s*/,''))))
-  .getData(pw,!!r);
+  }).withFailureHandler(e=>no(new Error(String(e&&e.message||e).replace(/^Error:\s*/,''))));
+ if(mt)run.mentorData(mt[1],mt[2]);else run.getData(pw,!!r);
 });
 let lt=null;
 function setBar(p,t){p=Math.round(p);$('#lp').textContent=p+'%';$('#lb2').style.width=p+'%';if(t)$('#lt').textContent=t}
@@ -599,7 +598,7 @@ function start(keep){
  DW=D.stu.map(()=>({}));(D.dw||[]).forEach(r=>{if(DW[r[0]])DW[r[0]][r[1]]=r.slice(2)});
  DS=D.stu.map(()=>[]);(D.ds||[]).forEach(r=>{if(DS[r[0]])DS[r[0]].push(r)});
  AD=D.stu.map(()=>({}));(D.ad||[]).forEach(r=>{if(AD[r[0]])AD[r[0]][r[1]]=r});
- $('#gen').textContent='Ruangguru Makassar - Hertasning | data per '+fd(today);
+ {const base='Ruangguru Makassar - Hertasning | data per '+fd(today),g=$('#gen');if(D.me&&D.me.n){g.textContent='';const b=document.createElement('b');b.style.fontWeight='800';b.textContent='Halo, '+D.me.n;g.appendChild(b);g.appendChild(document.createTextNode(' \u00b7 '+base))}else g.textContent=base}
  if(!keep)F={m:'',w:'',k:'',q:''};
  opt('#fm',[''].concat([...new Set(WK.map(w=>w.m))]),'Semua bulan');fw();
  opt('#fk',[''].concat([...new Set(D.stu.map(s=>s.c).filter(Boolean))].sort(ck)),'Semua kelas');
@@ -1216,21 +1215,31 @@ $('#cps').onclick=async e=>{const b=e.target.closest('button');if(!b)return;cons
  try{await navigator.clipboard.write([new ClipboardItem({'image/png':snapOne(k).then(c=>new Promise(r=>c.toBlob(r,'image/png')))})]);
   toast(n>1?`Hal. ${k+1} tersalin. Tempel (Ctrl+V) di WhatsApp, lalu klik "Salin hal. ${k<n-1?k+2:1}".`:'Gambar tersalin. Tempel (Ctrl+V) di grup WhatsApp.')}
  catch(x){dl((await snapOne(k)).toDataURL('image/png'),fname()+sfx(k,n)+'.png');toast('Browser tidak mengizinkan salin gambar. PNG hal. '+(k+1)+' diunduh, silakan kirim ke WA.')}};
-/* ---------- pilihan login: Orang Tua | Student Mentor (hanya saat dipasang di GitHub) ---------- */
+/* ---------- pilihan login: Orang Tua | Student Mentor | Admin (hanya saat dipasang di GitHub) ---------- */
 (function(){
  if(!window.RG_GH)return;
- const rt=$('#rt'),ph=$('#ph'),pn=$('#pn'),pw=$('#pw'),lf=$('#lf'),old=lf.onsubmit;
+ const rt=$('#rt'),ph=$('#ph'),pn=$('#pn'),pw=$('#pw'),lf=$('#lf'),old=lf.onsubmit,MP='M\u0001';
  let role='ortu';
  const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
  function setRole(r,keep){
   role=r;if(!keep)LS.set('rg_role',r);
   rt.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.r===r));
-  const o=r==='ortu';ph.hidden=!o;pn.hidden=!o;pw.hidden=o;ph.required=o;pn.required=o;pw.required=!o;$('#err').textContent='';
+  const hp=r!=='admin';ph.hidden=!hp;pn.hidden=!hp;pw.hidden=hp;ph.required=hp;pn.required=hp;pw.required=!hp;
+  ph.placeholder=r==='mentor'?'Nomor WhatsApp mentor':'Nomor HP yang terdaftar';
+  pn.placeholder=r==='mentor'?'PIN mentor':'PIN dari admin';$('#err').textContent='';
  }
  rt.hidden=false;
  rt.onclick=e=>{const b=e.target.closest('button');if(b)setRole(b.dataset.r)};
  lf.onsubmit=function(e){
-  if(role!=='ortu')return old.call(this,e);
+  if(role==='admin'){if(pw.value.indexOf(MP)===0)pw.value='';return old.call(this,e)}
+  if(role==='mentor'){
+   {const p=ph.value.trim(),c=pn.value.trim();
+    if(p||c||pw.value.indexOf(MP)!==0){
+     if(!p||!c){e.preventDefault();$('#err').textContent='Isi nomor WhatsApp dan PIN.';return}
+     pw.value=MP+p+'\u0001'+c;
+    }}
+   return old.call(this,e);
+  }
   e.preventDefault();
   const p=ph.value.trim(),c=pn.value.trim(),er=$('#err'),b=$('#lb'),t=b.textContent;er.textContent='';
   if(!p||!c){er.textContent='Isi nomor HP dan PIN.';return}
@@ -1240,9 +1249,11 @@ $('#cps').onclick=async e=>{const b=e.target.closest('button');if(!b)return;cons
    .withFailureHandler(x=>{er.textContent=String(x&&x.message||x).replace(/^Error:\s*/,'');b.disabled=false;b.textContent=t})
    .parentLogin(p,c);
  };
- const saved=ss.get(),want=location.hash==='#mentor'?'mentor':(saved?'mentor':(LS.get('rg_role')||'ortu'));
+ const saved=ss.get(),h=location.hash,sr=saved?(saved.indexOf(MP)===0?'mentor':'admin'):'';
+ let want=h==='#mentor'?'mentor':h==='#admin'?'admin':(sr||LS.get('rg_role')||'ortu');
+ if(want!=='ortu'&&want!=='mentor'&&want!=='admin')want='ortu';
  setRole(want,true);
  if(want==='ortu'&&LS.get('rg_ortu'))location.replace('ortu.html');
 })();
-if(ss.get()){$('#pw').value=ss.get();const lf=$('#lf');if(lf.requestSubmit)lf.requestSubmit();else lf.dispatchEvent(new Event('submit',{cancelable:true}))}
+if(ss.get()){$('#pw').value=ss.get();const lf=$('#lf');lf.noValidate=true;if(lf.requestSubmit)lf.requestSubmit();else lf.dispatchEvent(new Event('submit',{cancelable:true}));lf.noValidate=false}
 </script></body></html>
