@@ -154,6 +154,13 @@ details{font-size:12.5px;color:var(--mut)}summary{font-weight:800;color:var(--in
 #sl .bn{position:absolute;left:0;right:0;bottom:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;justify-content:space-around;background:var(--nav);border-top:1px solid var(--bd)}
 #sl .bn i{display:block;width:46px;height:38px;border-radius:12px}
 .rpl{flex:none;align-self:flex-start;margin-left:auto;padding:8px 13px;border-radius:999px;font-weight:800;font-size:12px;line-height:1;color:#fff;text-decoration:none;white-space:nowrap;background:linear-gradient(135deg,#3b82f6,#2dd4bf);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 3px 0 rgba(0,0,0,.35),0 8px 14px -4px rgba(0,0,0,.45)}.rpl:active{transform:translateY(2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 1px 0 rgba(0,0,0,.35)}
+/* ===== TEMA NEON ===== */
+:root:not([data-t=light]){--sky:#22d3ee;--vio:#e879f9;--sea:#a3e635;--bg:#0a0620}
+:root:not([data-t=light]) body{background:radial-gradient(560px 420px at -10% -8%,rgba(217,70,239,.5),transparent 70%),radial-gradient(520px 460px at 110% 6%,rgba(99,102,241,.5),transparent 70%),radial-gradient(620px 520px at 85% 108%,rgba(34,211,238,.32),transparent 70%),radial-gradient(520px 420px at 0% 100%,rgba(163,230,53,.16),transparent 70%),#0a0620;background-attachment:fixed}
+:root:not([data-t=light]) .hero{background:linear-gradient(180deg,rgba(217,70,239,.5),rgba(99,102,241,.36) 55%,transparent)}
+.btn,.seg button.on{background:linear-gradient(135deg,#d946ef,#22d3ee)!important}
+.lhead{background:linear-gradient(120deg,#a21caf,#6366f1 70%,#22d3ee)!important}
+.rpl,.rplk{background:linear-gradient(135deg,#d946ef,#22d3ee)!important}
 </style></head><body>
 <section id="login" class="scr">
  <form id="lf" class="glass lbox" autocomplete="on">
