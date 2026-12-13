@@ -140,6 +140,19 @@ details{font-size:12.5px;color:var(--mut)}summary{font-weight:800;color:var(--in
 .jr{display:grid;grid-template-columns:22px 1fr;gap:8px;align-items:start;padding:7px 0;border-top:1px solid var(--bd);font-size:12.5px}.jr:first-of-type{border-top:0}
 .jr i{font-style:normal;width:20px;height:20px;border-radius:7px;background:var(--chip);display:grid;place-items:center;font-size:11px;font-weight:800}
 .jr b{display:block;font-size:12.5px}.jr span{color:var(--mut);font-size:11.5px}
+/* kerangka portal saat memuat pertama kali */
+#sl{position:fixed;inset:0;z-index:60;background:var(--bg);overflow:hidden}
+#sl .w{position:relative;max-width:620px;margin:0 auto;height:100%}
+#sl .sk{background:linear-gradient(100deg,rgba(128,150,185,.12) 20%,rgba(128,150,185,.30) 42%,rgba(128,150,185,.12) 64%);background-size:220% 100%;animation:shk 1.5s linear infinite;border-radius:12px}
+@keyframes shk{to{background-position:-120% 0}}
+#sl .rw{display:flex;gap:10px}#sl .cl{display:flex;flex-direction:column;gap:10px}
+#sl .bx{margin:12px 16px 0;border-radius:20px;background:var(--card);border:1px solid var(--bd);padding:16px}
+#sl .hn{text-align:center;color:var(--mut);font-weight:700;font-size:13px;margin:16px 16px 0}#sl .hn b{color:var(--ink)}
+#sl .dt i{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--sea);margin:0 2px;animation:bk 1.2s infinite}
+#sl .dt i:nth-child(2){animation-delay:.2s}#sl .dt i:nth-child(3){animation-delay:.4s}
+@keyframes bk{0%,80%,100%{opacity:.25}40%{opacity:1}}
+#sl .bn{position:absolute;left:0;right:0;bottom:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;justify-content:space-around;background:var(--nav);border-top:1px solid var(--bd)}
+#sl .bn i{display:block;width:46px;height:38px;border-radius:12px}
 </style></head><body>
 <section id="login" class="scr">
  <form id="lf" class="glass lbox" autocomplete="on">
@@ -167,6 +180,14 @@ details{font-size:12.5px;color:var(--mut)}summary{font-weight:800;color:var(--in
  <main id="v"></main>
  <nav><div id="nv"></div></nav>
 </div>
+<div id="sl" hidden aria-hidden="true"><div class="w"><div class="hero"></div>
+ <div class="top" style="position:relative"><span>Ruangguru Makassar - Hertasning</span><div class="sk" style="width:38px;height:38px;border-radius:50%"></div></div>
+ <div class="rw" style="position:relative;padding:18px 16px 4px"><div class="sk" style="width:54px;height:54px;border-radius:50%;flex:none"></div><div class="cl" style="flex:1;justify-content:center"><div class="sk" style="height:16px;width:62%"></div><div class="sk" style="height:12px;width:40%"></div></div></div>
+ <div class="bx" style="position:relative"><div class="rw" style="align-items:center"><div class="sk" style="width:96px;height:96px;border-radius:50%;flex:none"></div><div class="cl" style="flex:1"><div class="sk" style="height:14px;width:70%"></div><div class="sk" style="height:12px;width:90%"></div><div class="sk" style="height:12px;width:55%"></div></div></div></div>
+ <div class="rw" style="margin:12px 16px 0;position:relative"><div class="sk" style="flex:1;height:78px;border-radius:18px"></div><div class="sk" style="flex:1;height:78px;border-radius:18px"></div><div class="sk" style="flex:1;height:78px;border-radius:18px"></div></div>
+ <div class="bx" style="position:relative"><div class="sk" style="height:14px;width:40%;margin-bottom:14px"></div><div class="cl"><div class="sk" style="height:38px"></div><div class="sk" style="height:38px"></div><div class="sk" style="height:38px"></div></div></div>
+ <div class="hn" style="position:relative">Menyiapkan data <b>ananda</b> <span class="dt"><i></i><i></i><i></i></span></div>
+ <div class="bn"><i class="sk"></i><i class="sk"></i><i class="sk"></i><i class="sk"></i><i class="sk"></i></div></div></div>
 <div id="ld" hidden><div><span class="sp"></span><span id="lt">Memuat data...</span></div></div>
 
 <script>
@@ -183,7 +204,7 @@ const lvt=p=>p>=85?'Sangat baik':p>=70?'Cukup baik':'Perlu perhatian';
 const CS={ok:'#16a34a',mid:'#d97706',sky:'#2563eb',bad:'#e11d48',mut:'#64748b'};
 const ST={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const call=(fn,...a)=>new Promise((ok,no)=>{google.script.run.withSuccessHandler(s=>{try{ok(typeof s==='string'?JSON.parse(s):s)}catch(e){no(e)}}).withFailureHandler(e=>no(new Error(String(e&&e.message||e).replace(/^Error:\s*/,'')))) [fn](...a)});
-const busy=(on,t)=>{$('#ld').hidden=!on;if(t)$('#lt').textContent=t};
+const busy=(on,t)=>{const first=on&&$('#app').hidden&&!!window.RG_GH;$('#sl').hidden=!first;$('#ld').hidden=!on||first;if(t)$('#lt').textContent=t};
 
 const IC={
  home:'<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>',
