@@ -161,6 +161,20 @@ details{font-size:12.5px;color:var(--mut)}summary{font-weight:800;color:var(--in
 .btn,.seg button.on{background:linear-gradient(135deg,#d946ef,#22d3ee)!important}
 .lhead{background:linear-gradient(120deg,#a21caf,#6366f1 70%,#22d3ee)!important}
 .rpl,.rplk{background:linear-gradient(135deg,#d946ef,#22d3ee)!important}
+/* ===== Motion pindah tab ===== */
+@keyframes tabIn{from{opacity:0;transform:translate3d(var(--dx,0px),12px,0) scale(.985)}to{opacity:1;transform:none}}
+@keyframes cardIn{from{opacity:0;transform:translateY(18px) scale(.965)}to{opacity:1;transform:none}}
+.mo{animation:tabIn .36s cubic-bezier(.2,.8,.2,1) backwards}
+.mo>.glass{animation:cardIn .5s cubic-bezier(.2,.8,.2,1) backwards}
+.mo>.glass:nth-child(1){animation-delay:0.03s}
+.mo>.glass:nth-child(2){animation-delay:0.09s}
+.mo>.glass:nth-child(3){animation-delay:0.15s}
+.mo>.glass:nth-child(4){animation-delay:0.21s}
+.mo>.glass:nth-child(5){animation-delay:0.27s}
+.mo>.glass:nth-child(6){animation-delay:0.33s}
+.mo>.glass:nth-child(7){animation-delay:0.39s}
+.mo>.glass:nth-child(8){animation-delay:0.45s}
+@media(prefers-reduced-motion:reduce){.mo,.mo *{animation:none!important}}
 </style></head><body>
 <section id="login" class="scr">
  <form id="lf" class="glass lbox" autocomplete="on">
@@ -562,7 +576,8 @@ $('#v').addEventListener('click',e=>{
  if(t.dataset.k!==undefined)return pickKid(t.dataset.k);
  if(t.dataset.chg!==undefined){S.tab='pick';return render()}
 });
-$('#nv').addEventListener('click',e=>{const t=e.target.closest('[data-tab]');if(t){S.tab=t.dataset.tab;if(S.tab==='nl')S.ne=null;render()}});
+function motion(el,dx){if(!el)return;el.style.setProperty('--dx',dx+'px');el.classList.remove('mo');void el.offsetWidth;el.classList.add('mo');clearTimeout(el._mt);el._mt=setTimeout(()=>el.classList.remove('mo'),1100)}
+$('#nv').addEventListener('click',e=>{const t=e.target.closest('[data-tab]');if(t){const od=NAV.map(n=>n[0]),prev=S.tab;S.tab=t.dataset.tab;if(S.tab==='nl')S.ne=null;render();if(S.tab!==prev)motion($('#v'),od.indexOf(S.tab)>od.indexOf(prev)?28:-28)}});
 
 async function pickKid(id){
  busy(true,'Memuat data...');
