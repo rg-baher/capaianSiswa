@@ -388,6 +388,7 @@ header .top small{color:#b8c3d6}
 .rtabs[hidden],#ph[hidden],#pn[hidden],#pw[hidden]{display:none}
 .rtabs button{border:0;padding:10px 8px;border-radius:10px;background:transparent;color:#b8c3d6;font:inherit;font-weight:800;font-size:14px;cursor:pointer;transition:background .15s,color .15s}
 .rtabs button.on{background:rgba(255,255,255,.20);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 3px 10px rgba(0,0,0,.25)}
+.rplk{display:inline-block;padding:5px 11px;border-radius:999px;font-weight:800;font-size:12px;color:#fff;text-decoration:none;white-space:nowrap;background:linear-gradient(135deg,#3b82f6,#2dd4bf);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 2px 0 rgba(0,0,0,.35)}.rprow{cursor:pointer}#nm tbody tr:hover{background:rgba(255,255,255,.10)}
 </style></head><body>
 
 <section id="login"><form class="lbox" id="lf">
@@ -573,6 +574,7 @@ function nPrep(){
  NS={u:{},m:{},s:{}};const nl=D.nl;if(!nl)return;
  (nl.r||[]).forEach(r=>{if(!NS[r[1]])return;const o=(NS[r[1]][r[0]]=NS[r[1]][r[0]]||{rows:{}});o.rows[r[2]]={done:r[3],dur:r[4],kt:r[5],kd:r[6],v:r.slice(7)}});
  (nl.t||[]).forEach(x=>{const o=(NS.u[x[0]]=NS.u[x[0]]||{rows:{}});o.t=x[1];o.j=x[2]});
+ (nl.rp||[]).forEach(x=>{const o=(NS.u[x[0]]=NS.u[x[0]]||{rows:{}});(o.rp=o.rp||{})[x[1]]=x[2]});
 }
 const nEv=t=>(D.nl&&D.nl.ev&&D.nl.ev[t])||[];
 const nCnt=t=>Object.keys(NS[t]).filter(i=>Object.keys(NS[t][i].rows).length).length;
@@ -833,13 +835,17 @@ function openN(i){
   `</div>`;
  }
 
- const rowsH=ev.map((e,k)=>{const r=o.rows[k];if(!r)return `<tr><td>${esc(e[0])}</td><td colspan="${isU?11:5}" class="mu">Belum mengikuti</td></tr>`;
+ const rpU=k=>{const u=isU&&o.rp&&o.rp[k];return u&&/^https?:\/\//i.test(u)?u:''};
+ const rpC=k=>isU?`<td>${rpU(k)?`<a class="rplk" href="${esc(rpU(k))}" target="_blank" rel="noopener noreferrer">Lihat Rapor</a>`:'<span class="mu">–</span>'}</td>`:'';
+ const trA=k=>rpU(k)?` data-rp="${esc(rpU(k))}" class="rprow" title="Klik untuk membuka rapor"`:'';
+ const rowsH=ev.map((e,k)=>{const r=o.rows[k];if(!r)return `<tr${trA(k)}><td>${esc(e[0])}</td><td colspan="${isU?12:5}" class="mu">Belum mengikuti</td>${rpC(k)}</tr>`;
   const ok=r.done&&r.v.some(x=>x!=null);
-  return `<tr><td>${esc(e[0])}</td>${r.v.map(v=>`<td>${v==null||!r.done?'–':nfx(v,t2)}</td>`).join('')}<td><b>${ok?nfx(nmn(r.v),t2):'–'}</b></td><td>${ndur(r.dur)}</td>${isU?`<td>${r.kt?fm(r.kt):'–'}</td><td>${ndur(r.kd)}</td>`:''}<td>${r.done?'Selesai':'Belum selesai'}</td></tr>`}).join('');
- const tg=isU&&o.t&&o.t.some(x=>x!=null)?`<tr style="background:rgba(251,191,36,.10)"><td><b>Target</b></td>${o.t.map(x=>`<td>${x==null?'–':fm(x)}</td>`).join('')}<td><b>${fm(nmn(o.t))}</b></td><td colspan="4"></td></tr>`:'';
- h+=`<div class="tw-nl"><table><thead><tr><th>Event</th>${isU?NSUB.map(n=>`<th>${n}</th>`).join(''):'<th>MAT</th><th>B.IND</th>'}<th>Rata-rata</th><th>Durasi</th>${isU?'<th>Keluar tab</th><th>Lama keluar tab</th>':''}<th>Status</th></tr></thead><tbody>${rowsH}${tg}</tbody></table></div>`;
+  return `<tr${trA(k)}><td>${esc(e[0])}</td>${r.v.map(v=>`<td>${v==null||!r.done?'–':nfx(v,t2)}</td>`).join('')}<td><b>${ok?nfx(nmn(r.v),t2):'–'}</b></td><td>${ndur(r.dur)}</td>${isU?`<td>${r.kt?fm(r.kt):'–'}</td><td>${ndur(r.kd)}</td>`:''}<td>${r.done?'Selesai':'Belum selesai'}</td>${rpC(k)}</tr>`}).join('');
+ const tg=isU&&o.t&&o.t.some(x=>x!=null)?`<tr style="background:rgba(251,191,36,.10)"><td><b>Target</b></td>${o.t.map(x=>`<td>${x==null?'–':fm(x)}</td>`).join('')}<td><b>${fm(nmn(o.t))}</b></td><td colspan="${isU?5:4}"></td></tr>`:'';
+ h+=`<div class="tw-nl"><table><thead><tr><th>Event</th>${isU?NSUB.map(n=>`<th>${n}</th>`).join(''):'<th>MAT</th><th>B.IND</th>'}<th>Rata-rata</th><th>Durasi</th>${isU?'<th>Keluar tab</th><th>Lama keluar tab</th>':''}<th>Status</th>${isU?'<th>Rapor</th>':''}</tr></thead><tbody>${rowsH}${tg}</tbody></table></div>`;
 
  $('#nmb').innerHTML=h;
+ $('#nmb').onclick=e=>{if(e.target.closest('a'))return;const tr=e.target.closest('tr[data-rp]');if(tr)window.open(tr.dataset.rp,'_blank','noopener')};
  $('#nm').hidden=false;
 
  if(doneList.length){
