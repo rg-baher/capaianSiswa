@@ -410,7 +410,7 @@ function vPick(){
 const NSUB=[['PU','Penalaran Umum'],['PPU','Pengetahuan & Pemahaman Umum'],['PBM','Pemahaman Bacaan & Menulis'],['PK','Pengetahuan Kuantitatif'],['LBI','Literasi Bahasa Indonesia'],['LBE','Literasi Bahasa Inggris'],['PM','Penalaran Matematika']];
 const NMAP=[['Matematika'],['B. Indonesia']];
 const NTL={u:'TO UTBK',m:'TKA SMP',s:'TKA SD'};
-const SHOW_KT=false; /* true = tampilkan info "keluar tab" kepada orang tua (default: hanya untuk dashboard cabang) */
+const SHOW_KT=true; /* true = tampilkan info "keluar tab" kepada orang tua; ubah ke false untuk menyembunyikan */
 const p2=n=>('0'+n).slice(-2);
 const mean=v=>{const a=v.filter(x=>x!=null);return a.length?a.reduce((s,x)=>s+x,0)/a.length:null};
 const nfmt=(v,t)=>v==null?'-':(t==='u'?fm(v):(Math.round(v*10)/10).toLocaleString('id-ID'));
@@ -492,9 +492,8 @@ function nNote(r,t){
  const items=[];
  if(r.dur)items.push(['Durasi',durf(r.dur)]);
  items.push(['Status',r.done?'Selesai':'Belum selesai']);
- if(SHOW_KT&&r.kt)items.push(['Keluar tab',r.kt+' kali']);
- if(SHOW_KT&&r.kd)items.push(['Lama keluar',durf(r.kd)]);
- return `<div class="glass card"><div class="ch"><b>Catatan pengerjaan</b><small>${r.done?'Selesai':'Belum selesai'}</small></div><div class="${items.length>=3?'g3':'g2'}" style="margin-top:0">${items.map(x=>`<div class="cell"><span>${x[0]}</span><b>${x[1]}</b></div>`).join('')}</div></div>`;
+ if(SHOW_KT){const kt=+r.kt||0;items.push(['Keluar tab',kt+' kali',kt===0?'#12b76a':kt>=3?'#f59e0b':'']);items.push(['Lama keluar tab',r.kd?durf(r.kd):'0 detik',kt===0?'#12b76a':'']);}
+ return `<div class="glass card"><div class="ch"><b>Catatan pengerjaan</b><small>${r.done?'Selesai':'Belum selesai'}</small></div><div class="${items.length===3||items.length>4?'g3':'g2'}" style="margin-top:0">${items.map(x=>`<div class="cell"><span>${x[0]}</span><b${x[2]?' style="color:'+x[2]+'"':''}>${x[1]}</b></div>`).join('')}</div></div>`;
 }
 function nDetU(T,rows){
  const r=rows.filter(x=>x.e===S.ne)[0],ok=rows.filter(x=>x.ok),i=ok.indexOf(r),prev=i>0?ok[i-1]:null,cm=r.ok?nCmp(r.v,T.t):null;
