@@ -525,12 +525,12 @@ function nDetU(T,rows){
  return h+`<div class="glass card"><div class="ch"><b>Ringkasan untuk Ayah/Bunda</b></div><ul class="sm">${pts.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
 }
 function nDetK(T,rows,t){
- const r=rows.filter(x=>x.e===S.ne)[0],ok=rows.filter(x=>x.ok),i=ok.indexOf(r),prev=i>0?ok[i-1]:null;
+ const r=rows.filter(x=>x.e===S.ne)[0],ok=rows.filter(x=>x.ok),i=ok.indexOf(r),prev=i>0?ok[i-1]:null,lk=((T.rp||[]).filter(x=>x[0]===r.e)[0]||[])[1];
  let h=`<button class="back" data-nb="1">\u2039 Semua TKA</button>`+ph(esc(r.nm));
  if(!r.ok)return h+nNote(r,t)+'<div class="glass info">TKA ini belum selesai dikerjakan, sehingga skor belum tersedia.</div>';
  const L=r.v,hi2=L[0]!=null&&L[1]!=null&&L[0]!==L[1]?(L[0]>L[1]?0:1):-1;
  h+=`<div class="glass card"><div class="rr"><svg width="86" height="86" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.9" fill="none" stroke="currentColor" stroke-opacity=".14" stroke-width="3.2"/><circle cx="18" cy="18" r="15.9" fill="none" stroke="#38bdf8" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="${mn(r.avg,100)} 100" transform="rotate(-90 18 18)"/><text x="18" y="21" text-anchor="middle" font-size="9" font-weight="800" fill="currentColor">${nfmt(r.avg,t)}</text></svg>
- <div><b>Skor rata-rata ${nfmt(r.avg,t)}</b>${prev?`<span>${dlt(r.avg-prev.avg,t)} dari Episode ${prev.n}</span>`:''}${hi2>=0?`<span>Terkuat: ${NMAP[hi2][0]} \u00b7 Perlu latihan: ${NMAP[1-hi2][0]}</span>`:''}</div></div></div>`;
+ <div style="min-width:0;flex:1"><b>Skor rata-rata ${nfmt(r.avg,t)}</b>${prev?`<span>${dlt(r.avg-prev.avg,t)} dari Episode ${prev.n}</span>`:''}${hi2>=0?`<span>Terkuat: ${NMAP[hi2][0]} \u00b7 Perlu latihan: ${NMAP[1-hi2][0]}</span>`:''}</div>${lk&&/^https?:\/\//i.test(lk)?`<a class="rpl" href="${esc(lk)}" target="_blank" rel="noopener noreferrer">Lihat Rapor</a>`:''}</div></div>`;
  h+=`<div class="glass card"><div class="ch"><b>Skor per mapel</b><small>${prev?'\u25b2\u25bc dibanding Episode '+prev.n:'skala 0\u2013100'}</small></div>${NMAP.map((m,k)=>L[k]==null?'':`<div class="sr" style="grid-template-columns:100px 1fr 62px"><div class="sn"><b>${m[0]}</b></div>${bar(L[k],skc(L[k]))}<div class="sv"><b>${nfmt(L[k],t)}</b>${prev&&prev.v[k]!=null?dlt(L[k]-prev.v[k],t):''}</div></div>`).join('')}</div>`;
  h+=nNote(r,t);
  if(ok.length>1){
