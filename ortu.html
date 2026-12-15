@@ -161,6 +161,21 @@ details{font-size:12.5px;color:var(--mut)}summary{font-weight:800;color:var(--in
 .btn,.seg button.on{background:linear-gradient(135deg,#d946ef,#22d3ee)!important}
 .lhead{background:linear-gradient(120deg,#a21caf,#6366f1 70%,#22d3ee)!important}
 .rpl,.rplk{background:linear-gradient(135deg,#d946ef,#22d3ee)!important}
+/* ===== TERANG PASTEL ===== */
+:root[data-t=light]{--lp:59,125,232;--la:245,184,58}
+:root[data-t=light][data-lp=mint]{--lp:63,143,106;--la:240,154,128;--bg:#e4f3ea;--ink:#1f3b2e;--mut:#5d7a69;--bd:rgba(31,59,46,.1);--chip:rgba(31,59,46,.06);--trk:rgba(31,59,46,.1);--sky:#3f8f6a;--vio:#6a5bc0;--sea:#2f8f8a;--sh:0 10px 26px rgba(31,59,46,.1)}
+:root[data-t=light][data-lp=lavender]{--lp:106,91,192;--la:235,163,90;--bg:#ebe8f9;--ink:#2a2352;--mut:#6c6590;--bd:rgba(42,35,82,.1);--chip:rgba(42,35,82,.06);--trk:rgba(42,35,82,.1);--sky:#6a5bc0;--vio:#c26aa8;--sea:#3f9a8e;--sh:0 10px 26px rgba(42,35,82,.1)}
+:root[data-t=light][data-lp=peach]{--lp:204,107,79;--la:63,154,140;--bg:#fcebe3;--ink:#4a2519;--mut:#8a6558;--bd:rgba(74,37,25,.1);--chip:rgba(74,37,25,.06);--trk:rgba(74,37,25,.1);--sky:#cc6b4f;--vio:#a24f8f;--sea:#3f9a8c;--sh:0 10px 26px rgba(74,37,25,.1)}
+:root[data-t=light][data-lp=langit]{--lp:59,125,232;--la:245,184,58;--bg:#e8f0fb;--ink:#1b2c52;--mut:#5a6b8f;--bd:rgba(27,44,82,.1);--chip:rgba(27,44,82,.06);--trk:rgba(27,44,82,.1);--sky:#3b7de8;--vio:#7c5cd6;--sea:#0e8a96;--sh:0 10px 26px rgba(27,44,82,.1)}
+:root[data-t=light][data-lp=sage]{--lp:107,127,99;--la:185,138,88;--bg:#f1f0e0;--ink:#33402e;--mut:#6d7762;--bd:rgba(51,64,46,.1);--chip:rgba(51,64,46,.06);--trk:rgba(51,64,46,.1);--sky:#6b7f63;--vio:#b98a58;--sea:#4f8a6e;--sh:0 10px 26px rgba(51,64,46,.1)}
+:root[data-t=light] body{background:radial-gradient(560px 420px at -10% -8%,rgba(var(--lp),.24),transparent 70%),radial-gradient(520px 460px at 110% 6%,rgba(var(--la),.2),transparent 70%),radial-gradient(620px 520px at 85% 108%,rgba(var(--lp),.12),transparent 70%),var(--bg);background-attachment:fixed}
+:root[data-t=light] .hero{background:linear-gradient(180deg,rgba(var(--lp),.3),rgba(var(--la),.16) 55%,transparent)}
+:root[data-t=light] .btn,:root[data-t=light] .seg button.on,:root[data-t=light] .rpl,:root[data-t=light] .rplk{background:linear-gradient(135deg,rgb(var(--lp)),rgb(var(--la)))!important}
+:root[data-t=light] .lhead{background:linear-gradient(120deg,rgb(var(--lp)),rgba(var(--lp),.8) 60%,rgb(var(--la)))!important}
+.lpr{display:flex;gap:10px;padding:10px 12px 6px;border-top:1px solid var(--bd)}
+.menu .lpr button{width:26px;height:26px;padding:0;border-radius:50%;border:2px solid transparent;flex:none}
+.menu .lpr button+button{border-top:2px solid transparent;border-radius:50%}
+.menu .lpr button.on{border-color:var(--ink)}
 /* ===== Motion pindah tab ===== */
 @keyframes tabIn{from{opacity:0;transform:translate3d(var(--dx,0px),12px,0) scale(.985)}to{opacity:1;transform:none}}
 @keyframes cardIn{from{opacity:0;transform:translateY(18px) scale(.965)}to{opacity:1;transform:none}}
@@ -196,6 +211,7 @@ details{font-size:12.5px;color:var(--mut)}summary{font-weight:800;color:var(--in
  <div id="mb" hidden></div>
  <div class="menu" id="mn" hidden>
   <button id="th"></button>
+  <div class="lpr" id="lpr"><button data-lp="mint" aria-label="mint" style="background:linear-gradient(135deg,#3f8f6a,#f09a80)"></button><button data-lp="lavender" aria-label="lavender" style="background:linear-gradient(135deg,#6a5bc0,#ebA35a)"></button><button data-lp="peach" aria-label="peach" style="background:linear-gradient(135deg,#cc6b4f,#3f9a8c)"></button><button data-lp="langit" aria-label="langit" style="background:linear-gradient(135deg,#3b7de8,#f5b83a)"></button><button data-lp="sage" aria-label="sage" style="background:linear-gradient(135deg,#6b7f63,#b98a58)"></button></div>
   <button id="sw" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3l4 4-4 4"/><path d="M3 11V9a2 2 0 0 1 2-2h16"/><path d="M7 21l-4-4 4-4"/><path d="M21 13v2a2 2 0 0 1-2 2H3"/></svg>Ganti anak</button>
   <button id="lo" class="out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>Keluar</button>
  </div>
@@ -607,9 +623,11 @@ $('#lf').onsubmit=e=>{e.preventDefault();login($('#ph').value,$('#pn').value,fal
 $('#sp').onclick=()=>{const i=$('#pn'),h=i.type==='password';i.type=h?'text':'password';$('#sp').textContent=h?'Sembunyi':'Lihat'};
 
 /* ---------- tema ---------- */
-function theme(t){document.documentElement.dataset.t=t;$('#th').innerHTML=svg(t==='dark'?'sun':'moon',18)+(t==='dark'?'Mode terang':'Mode gelap');ST.set('rg_theme',t)}
+function lpal(k){var d=document.documentElement;if(k)d.dataset.lp=k;else delete d.dataset.lp;document.querySelectorAll("#lpr button").forEach(function(b){b.classList.toggle('on',b.dataset.lp===(k||'langit')&&d.dataset.t==='light')});ST.set('rg_lp',k||'')}
+function theme(t){document.documentElement.dataset.t=t;$('#th').innerHTML=svg(t==='dark'?'sun':'moon',18)+(t==='dark'?'Mode terang':'Mode gelap');ST.set('rg_theme',t);lpal(document.documentElement.dataset.lp||'')}
 $('#th').onclick=()=>{theme(document.documentElement.dataset.t==='dark'?'light':'dark');menu(false)};
-theme(ST.get('rg_theme')==='light'?'light':'dark');
+$('#lpr').onclick=e=>{const b=e.target.closest('[data-lp]');if(!b)return;document.documentElement.dataset.t='light';theme('light');lpal(b.dataset.lp);try{render()}catch(x){}menu(false)};
+(function(){var k=ST.get('rg_lp');if(/^(mint|lavender|peach|langit|sage)$/.test(k))document.documentElement.dataset.lp=k})();theme(ST.get('rg_theme')==='light'?'light':'dark');
 if(window.RG_GH)$('#login').style.display='none'; /* di GitHub, login lewat halaman awal (index.html) */
 let _sv=null;try{_sv=JSON.parse(ST.get('rg_ortu')||'null')}catch(e){}
 if(_sv&&_sv.p&&_sv.pin){$('#ph').value=_sv.p;login(_sv.p,_sv.pin,true)}else if(window.RG_GH)location.replace('index.html');
