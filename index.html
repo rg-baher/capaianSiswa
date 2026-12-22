@@ -509,6 +509,27 @@ html[data-lt] .rtabs button.on{background:#fff;color:var(--lpd);box-shadow:0 0 0
 html[data-lt] .lbox input::placeholder{color:var(--lm)}
 html[data-lt] #err{color:#dc2626}
 html[data-lt] .rplk,html[data-lt] .rpl{background:linear-gradient(135deg,rgb(var(--lp)),rgb(var(--la)))!important}
+
+/* ===== Target per subtes ===== */
+#ntg .tgs{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;align-items:start}
+.tgc{border:1px solid rgba(128,128,128,.28);border-radius:14px;background:rgba(128,128,128,.07);overflow:hidden}
+.tgh{display:flex;align-items:center;gap:10px;padding:11px 14px;cursor:pointer;font-weight:800}
+.tgh small{font-weight:600;opacity:.65}.tgh .ar{opacity:.6;transition:transform .2s;font-size:11px}.tgc.o .ar{transform:rotate(90deg)}
+.tgh .n{margin-left:auto;font-size:12px;font-weight:800;padding:3px 10px;border-radius:99px;background:rgba(239,68,68,.16);color:#ef4444}.tgh .n.z{background:rgba(22,163,74,.16);color:#16a34a}
+.tgh .n{white-space:nowrap}.tgh>span:nth-child(2){min-width:0}
+#ntgF select{background:rgba(128,128,128,.14);color:inherit;border:1px solid rgba(128,128,128,.32);border-radius:10px;padding:7px 10px;font-size:12px;font-weight:700}
+#ntgF select option{color:#111}
+.tgb{display:none;padding:0 14px 10px}.tgc.o .tgb{display:block}
+.tgr{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:8px 0;border-top:1px solid rgba(128,128,128,.22);font-size:13px;cursor:pointer}
+.tgr b{display:block}.tgr small{opacity:.6;font-size:11px}.tgr .sc{text-align:right;font-weight:800}.tgr .sc em{display:block;color:#ef4444;font-style:normal;font-size:12px}
+.tgr .cn{grid-column:1/-1;display:flex;align-items:center;gap:8px;font-size:11px;opacity:.9}
+.tgd{display:inline-flex;gap:3px;vertical-align:middle}.tgd i{width:9px;height:9px;border-radius:50%;background:#16a34a;display:block}.tgd i.x{background:transparent;border:1.5px solid #ef4444}.tgd i.na{background:rgba(128,128,128,.3)}
+.tgg{margin-top:6px;padding-top:8px;border-top:1px dashed rgba(128,128,128,.3);font-size:11px;opacity:.75}
+.tgok{padding:8px 0;font-weight:700;color:#16a34a;font-size:13px}
+.tgt{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}.tgt .btn{padding:7px 12px;font-size:12px}.tgt .btn.on{outline:2px solid currentColor}
+#ntgB td,#ntgB th{text-align:center;vertical-align:middle}#ntgB td:first-child,#ntgB th:first-child{text-align:left}
+#ntgB tbody tr{cursor:pointer}.tgp{display:inline-block;min-width:46px;padding:3px 8px;border-radius:9px;font-weight:800;font-size:12px}
+.tgp.g{background:rgba(22,163,74,.16);color:#16a34a}.tgp.y{background:rgba(245,158,11,.18);color:#d97706}.tgp.r{background:rgba(239,68,68,.16);color:#ef4444}
 /* ===== Motion pindah tab ===== */
 @keyframes tabIn{from{opacity:0;transform:translate3d(var(--dx,0px),12px,0) scale(.985)}to{opacity:1;transform:none}}
 @keyframes cardIn{from{opacity:0;transform:translateY(18px) scale(.965)}to{opacity:1;transform:none}}
@@ -568,6 +589,10 @@ html[data-lt] .rplk,html[data-lt] .rpl{background:linear-gradient(135deg,rgb(var
 <div class="card"><div class="epc-hdr"><h3 id="nt3"></h3><div class="epc-sw" id="epcSw"><button type="button" data-m="tbl" class="on">Tabel Ep</button><button type="button" data-m="line">Garis Ep</button><button type="button" data-m="bar">Batang Ep</button></div></div><div id="nepc"></div></div></div>
 <div class="card"><h3 id="ntt"></h3><div class="tw"><table id="nmt"><thead id="nth"></thead><tbody id="ntb"></tbody></table></div>
 <div class="note">Klik nama siswa untuk melihat detail nilai per episode.</div></div>
+<div class="card" id="ntg" hidden><h3>Capaian target per subtes</h3><p class="note" id="ntgS" style="margin:2px 0 12px"></p>
+<div class="tgt" id="ntgT"></div><div class="tgs" id="ntgA"></div>
+<h3 style="margin-top:22px">Berapa kali capai target</h3><p class="note" id="ntgS2" style="margin:2px 0 12px"></p>
+<div class="tgt" id="ntgF"></div><div class="tw"><table id="ntgB"></table></div><div class="note" id="ntgN"></div></div>
 <p class="note" id="ndef"></p>
 </div></div>
 </main></div>
@@ -769,6 +794,7 @@ function nRec(i,t,E){
 }
 function renderNl(){
  const t=NJ,ev=nEv(t);
+ {const g=$('#ntg');if(g)g.hidden=true}
  $('#nlmsg').hidden=true;$('#nlbody').hidden=false;
  if(!D.nl){$('#nlbody').hidden=true;$('#nlmsg').hidden=false;$('#nlmsg').textContent='Data nilai belum tersedia. Pastikan Code.gs versi terbaru sudah di-deploy (New version), lalu klik Muat ulang data.';return}
  $('#nj').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.j===t));
@@ -914,8 +940,53 @@ function renderNl(){
    return `<tr data-ni="${r.i}">${nmc}${shown.map(k=>`<td>${cell(r.i,k)}</td>`).join('')}<td>${nd(r.dl,t)}</td><td>${tv==null?'<span class="mu">–</span>':fm(tv)}</td><td>${r.cm?pbar(r.cm.p):(tv==null&&r.L?'<span class="mu">Target belum diisi</span>':'<span class="mu">–</span>')}</td><td>${nbd(r.st)}</td></tr>`}
   const sc=(k,j)=>{const x=(NS[t][r.i]||{rows:{}}).rows[k];const v=x&&x.done?x.v[j]:null;return v==null?'<span class="mu">–</span>':`<span style="${skc(v)}">${nfx(v,t)}</span>`};
   return `<tr data-ni="${r.i}">${nmc}${shown.map(k=>`<td>${sc(k,0)}</td>`).join('')}${shown.map(k=>`<td>${sc(k,1)}</td>`).join('')}<td><b>${r.L?nfx(r.L.avg,t):'–'}</b></td><td>${nd(r.dl,t)}</td><td>${nbd(r.st)}</td></tr>`}).join('')||`<tr><td colspan="12" style="text-align:center;padding:30px">Belum ada data untuk filter ini.</td></tr>`;
+ nTg(t,E,G,ev);
  $('#ndef').textContent=isU?'Skor rata-rata = rata-rata skor subtes yang dikerjakan (PU, PPU, PBM, PK, LBI, LBE, PM). LBI diambil dari kolom LBI Saintek atau LBI Soshum. Capaian target = skor dibagi target pada subtes yang punya target. Perubahan dibanding episode terakhir yang selesai dikerjakan.':'Skor rata-rata = rata-rata Matematika dan B. Indonesia (skala 0–100). Perubahan dibanding episode terakhir yang selesai dikerjakan. Status ATTEMPT dianggap belum selesai.';
 }
+
+let NTG={f:'all',s:-1,open:{0:1}};
+function nTg(t,E,G,ev){
+ const box=$('#ntg');if(t!=='u'){box.hidden=true;return}
+ const lbl=ev[E][0],rows=G.map(i=>{const o=NS.u[i]||{rows:{}};return {i:i,o:o,tg:o.t||[]}}).filter(x=>x.tg.some(v=>v!=null));
+ const noT=G.filter(i=>D.stu[i].a&&!(NS.u[i]&&NS.u[i].t&&NS.u[i].t.some(v=>v!=null))).length;
+ if(!rows.length){box.hidden=false;$('#ntgA').innerHTML='';$('#ntgB').innerHTML='';$('#ntgT').innerHTML='';$('#ntgF').innerHTML='';$('#ntgS').textContent='';$('#ntgS2').textContent='';$('#ntgN').textContent='Belum ada target per subtes yang terisi untuk siswa pada filter ini.';return}
+ box.hidden=false;
+ const st=(r,k,e)=>{const x=r.o.rows[e];if(!x||!x.done||x.v[k]==null||r.tg[k]==null)return null;return x.v[k]>=r.tg[k]?1:0};
+ const dots=(r,k)=>'<span class="tgd">'+Array.from({length:E+1},(_,e)=>e).slice(-8).map(e=>{const v=st(r,k,e);return `<i class="${v==null?'na':v?'':'x'}" title="${esc(ev[e][0])}"></i>`}).join('')+'</span>';
+ const cnt=(r,k)=>{let c=0,n=0;for(let e=0;e<=E;e++){const v=st(r,k,e);if(v!=null){n++;c+=v}}return {c,n}};
+ const sub=NSUB.map((nm,k)=>{const miss=[],skip=[];rows.forEach(r=>{if(r.tg[k]==null)return;const x=r.o.rows[E];if(!x||!x.done||x.v[k]==null){skip.push(r);return}if(x.v[k]<r.tg[k])miss.push({r:r,v:x.v[k],g:r.tg[k]-x.v[k]})});miss.sort((a,b)=>b.g-a.g);return {nm,k,miss,skip}});
+ $('#ntgS').textContent='Episode: '+lbl+'. Daftar siswa yang nilainya masih di bawah target tiap subtes. Klik subtes untuk membuka daftar, klik nama untuk detail siswa.';
+ $('#ntgT').innerHTML='<button type="button" class="btn" data-a="all">Buka semua</button><button type="button" class="btn" data-a="none">Tutup semua</button><button type="button" class="btn primary" data-a="wa">Salin untuk WA</button>';
+ $('#ntgA').innerHTML=sub.map(x=>`<div class="tgc ${NTG.open[x.k]?'o':''}" data-k="${x.k}"><div class="tgh"><span class="ar">▶</span><span>${x.nm} <small>${esc(NSFN[x.k])}</small></span><span class="n ${x.miss.length?'':'z'}">${x.miss.length?x.miss.length+' siswa':'Capai semua'}</span></div><div class="tgb">`+
+  x.miss.map(m=>{const c=cnt(m.r,x.k),s=D.stu[m.r.i];return `<div class="tgr" data-ni="${m.r.i}"><div><b>${esc(s.n)}</b><small>${esc(s.c||'-')}</small></div><div class="sc">${fm(m.v)} <small>/ ${fm(m.r.tg[x.k])}</small><em>kurang ${fm(m.g)}</em></div><div class="cn">Capai <b>${c.c}/${c.n}</b> ${dots(m.r,x.k)}</div></div>`}).join('')+
+  (!x.miss.length?'<div class="tgok">Semua yang mengerjakan sudah capai target</div>':'')+
+  (x.skip.length?`<div class="tgg">Belum mengerjakan episode ini (${x.skip.length}): ${x.skip.map(r=>esc(D.stu[r.i].n)).join(', ')}</div>`:'')+`</div></div>`).join('');
+ /* tabel konsistensi */
+ const tot=r=>{let c=0,n=0;NSUB.forEach((_,k)=>{const q=cnt(r,k);c+=q.c;n+=q.n});return {c,n}};
+ const mode=NTG.f,sk=NTG.s;
+ let list=rows.map(r=>({r:r,T:tot(r),per:NSUB.map((_,k)=>cnt(r,k)),na:NSUB.reduce((a,_,k)=>{if(r.tg[k]==null)return a;let z=0;for(let e=0;e<=E;e++){const x=r.o.rows[e];if(!x||!x.done||x.v[k]==null)z++}return a+z},0)}));
+ const ks=sk<0?NSUB.map((_,k)=>k):[sk];
+ if(mode==='few')list=list.filter(x=>ks.some(k=>x.r.tg[k]!=null&&x.per[k].n>=3&&x.per[k].c<=2));
+ else if(mode==='zero')list=list.filter(x=>ks.some(k=>x.r.tg[k]!=null&&x.per[k].n>=1&&x.per[k].c===0));
+ list.sort((a,b)=>{const ra=a.T.n?a.T.c/a.T.n:2,rb=b.T.n?b.T.c/b.T.n:2;return ra-rb||D.stu[a.r.i].n.localeCompare(D.stu[b.r.i].n)});
+ $('#ntgS2').textContent='Angka = capai target / episode yang dikerjakan (sampai '+lbl+'). Urut dari siswa yang paling jarang capai.';
+ const fb=(m,l)=>`<button type="button" class="btn ${mode===m?'on':''}" data-f="${m}">${l}</button>`;
+ $('#ntgF').innerHTML=fb('all','Semua siswa')+fb('few','Capai ≤ 2 kali')+fb('zero','Tidak pernah capai')+'<select id="ntgSs" style="max-width:190px"><option value="-1">Semua subtes</option>'+NSUB.map((n,k)=>`<option value="${k}" ${sk===k?'selected':''}>${n}</option>`).join('')+'</select>';
+ const cl=p=>p>=.7?'g':p>=.4?'y':'r';
+ $('#ntgB').innerHTML='<thead><tr><th>Siswa</th>'+NSUB.map(n=>`<th>${n}</th>`).join('')+'<th>Tidak mengerjakan</th></tr></thead><tbody>'+
+  (list.length?list.map(x=>{const s=D.stu[x.r.i];return `<tr data-ni="${x.r.i}"><td><b>${esc(s.n)}</b><small>${esc(s.c||'-')}</small></td>`+NSUB.map((_,k)=>{if(x.r.tg[k]==null)return '<td><span class="mu">–</span></td>';const q=x.per[k];return `<td>${q.n?`<span class="tgp ${cl(q.c/q.n)}">${q.c}/${q.n}</span>`:'<span class="mu">–</span>'}<div style="margin-top:4px">${dots(x.r,k)}</div></td>`}).join('')+`<td>${x.na} kali</td></tr>`}).join(''):'<tr><td colspan="9" style="padding:18px"><span class="mu">Tidak ada siswa yang cocok dengan filter ini.</span></td></tr>')+'</tbody>';
+ $('#ntgN').innerHTML='Penyebut hanya episode yang dikerjakan; episode yang dilewati dihitung di kolom "Tidak mengerjakan". Warna: hijau ≥ 70%, kuning 40–69%, merah &lt; 40%. Titik: ● capai, ○ belum, abu = tidak mengerjakan (8 episode terakhir).'+(noT?` ${noT} siswa aktif belum punya target dan tidak ikut dihitung.`:'');
+ box._wa=()=>{const o=sub.filter(x=>x.miss.length).map(x=>`*${x.nm} (${NSFN[x.k]})*\n`+x.miss.map((m,j)=>`${j+1}. ${D.stu[m.r.i].n} (${D.stu[m.r.i].c||'-'}) ${fm(m.v)}/${fm(m.r.tg[x.k])}, kurang ${fm(m.g)}`).join('\n'));return `*Belum capai target ${lbl}*\n\n`+(o.join('\n\n')||'Semua siswa sudah capai target.')};
+}
+$('#ntg').onclick=async e=>{
+ const box=$('#ntg'),b=e.target.closest('button[data-a],button[data-f]');
+ if(b){if(b.dataset.f){NTG.f=b.dataset.f;renderNl();return}
+  if(b.dataset.a==='wa'){const tx=box._wa?box._wa():'';try{await navigator.clipboard.writeText(tx);toast('Daftar tersalin. Tempel di WhatsApp.')}catch(x){toast('Gagal menyalin. Izinkan akses clipboard.')}return}
+  NTG.open={};if(b.dataset.a==='all')for(let k=0;k<7;k++)NTG.open[k]=1;document.querySelectorAll('#ntgA .tgc').forEach(c=>c.classList.toggle('o',b.dataset.a==='all'));return}
+ const r=e.target.closest('[data-ni]');if(r){openN(+r.dataset.ni);return}
+ const h=e.target.closest('.tgh');if(h){const c=h.parentNode;c.classList.toggle('o');NTG.open[c.dataset.k]=c.classList.contains('o')?1:0}
+};
+$('#ntg').onchange=e=>{if(e.target.id==='ntgSs'){NTG.s=+e.target.value;renderNl()}};
 let nchInst={};
 function nMk(id,type,data,o){
  if(typeof Chart==='undefined')return;
@@ -1285,7 +1356,7 @@ $('#cps').onclick=async e=>{const b=e.target.closest('button');if(!b)return;cons
  let want=h==='#mentor'?'mentor':h==='#admin'?'admin':(sr||LS.get('rg_role')||'ortu');
  if(want!=='ortu'&&want!=='mentor'&&want!=='admin')want='ortu';
  setRole(want,true);
- if(want==='ortu'&&LS.get('rg_ortu'))location.replace('ortu.html');
+ if(want==='ortu'&&LS.get('rg_ortu')&&h!=='#pilih'&&!/[?&]pilih\b/.test(location.search))location.replace('ortu.html');
 })();
 if(ss.get()){$('#pw').value=ss.get();const lf=$('#lf');lf.noValidate=true;if(lf.requestSubmit)lf.requestSubmit();else lf.dispatchEvent(new Event('submit',{cancelable:true}));lf.noValidate=false}
 </script></body></html>
