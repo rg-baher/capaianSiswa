@@ -534,16 +534,20 @@ html[data-lt] .rplk,html[data-lt] .rpl{background:linear-gradient(135deg,rgb(var
 .tgch{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px}
 .tgchip{flex:none;border:1px solid rgba(128,128,128,.32);background:rgba(128,128,128,.1);color:inherit;border-radius:12px;padding:8px 14px;font:700 13px inherit;display:flex;gap:8px;align-items:center;cursor:pointer}
 .tgchip b{font-size:11px;background:rgba(239,68,68,.16);color:#ef4444;border-radius:99px;padding:2px 8px}
-.tgchip.all{border-style:dashed}.tgchip.on{background:linear-gradient(135deg,var(--ta,#d946ef),var(--tb,#22d3ee));border-color:transparent;color:#fff}.tgchip.on b{background:rgba(255,255,255,.28);color:#fff}
+.tgchip.all{border-style:dashed}.tgchip.on{background:linear-gradient(135deg,rgb(var(--ta,217,70,239)),rgb(var(--tb,34,211,238)));border-color:transparent;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.3)}.tgchip.on b{background:rgba(255,255,255,.28);color:#fff}
 .tgph{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px}.tgph h4{margin:0;font-size:15px}.tgph h4 small{opacity:.7;font-weight:600}
 .tgsp{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}.tgsp input,.tgsp select{background:rgba(128,128,128,.14);color:inherit;border:1px solid rgba(128,128,128,.32);border-radius:10px;padding:8px 12px;font:600 12px inherit}.tgsp select option{color:#111}
 .tgl{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px 16px;max-height:430px;overflow-y:auto;padding-right:6px}
 .tgi{display:grid;grid-template-columns:1fr auto;gap:1px 10px;padding:8px 10px;border-radius:10px;background:rgba(128,128,128,.1);font-size:13px;cursor:pointer}
+.tgi.t1{grid-template-columns:1fr auto auto;align-items:center;gap:0 14px}.tgi.t1 .sc em{display:none}.tgi.t1 .sc small{font-weight:600;opacity:.6}
+.tgi.t1 .kg{display:flex;align-items:center;gap:8px;min-width:112px;justify-content:flex-end}.tgi.t1 .kg em{font-style:normal;color:#ef4444;font-weight:800;font-size:12px;white-space:nowrap}
+.tgl{grid-template-columns:repeat(auto-fill,minmax(400px,1fr))}
 .tgi b{display:block}.tgi small{opacity:.6;font-size:11px}.tgi .sc{text-align:right;font-weight:800}.tgi .sc em{display:block;font-style:normal;color:#ef4444;font-size:11px}
 .tgi .cn{grid-column:1/-1;font-size:11px;display:flex;gap:8px;align-items:center}
 .tgmc{grid-column:1/-1;display:flex;gap:4px;flex-wrap:wrap}.tgmc span{font-size:10px;font-weight:800;padding:2px 7px;border-radius:99px;background:rgba(239,68,68,.16);color:#ef4444}
 .tgft{margin-top:8px;font-size:11px;opacity:.7;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
 #ntg .tgg{margin-top:8px;font-size:12px}
+.tgcb{margin-top:10px;font-size:12px;border-top:1px dashed rgba(128,128,128,.3);padding-top:8px}.tgcb summary{cursor:pointer;font-weight:700;opacity:.85}.tgcb ul{margin:8px 0 0;padding-left:18px;display:grid;gap:5px;opacity:.85}
 /* ===== Motion pindah tab ===== */
 @keyframes tabIn{from{opacity:0;transform:translate3d(var(--dx,0px),12px,0) scale(.985)}to{opacity:1;transform:none}}
 @keyframes cardIn{from{opacity:0;transform:translateY(18px) scale(.965)}to{opacity:1;transform:none}}
@@ -604,7 +608,7 @@ html[data-lt] .rplk,html[data-lt] .rpl{background:linear-gradient(135deg,rgb(var
 <div class="card"><h3 id="ntt"></h3><div class="tw"><table id="nmt"><thead id="nth"></thead><tbody id="ntb"></tbody></table></div>
 <div class="note">Klik nama siswa untuk melihat detail nilai per episode.</div></div>
 <div class="card" id="ntg" hidden><h3>Capaian target per subtes</h3><p class="note" id="ntgS" style="margin:2px 0 12px"></p>
-<div class="tgch" id="ntgC"></div><div class="tgph"><h4 id="ntgH"></h4><div class="tgsp"><input id="ntgQ" placeholder="Cari nama siswa"><select id="ntgO"><option value="g">Selisih terbesar</option><option value="n">Nama</option><option value="k">Kelas</option></select><button type="button" class="btn" data-a="wa">Salin untuk WA</button></div></div><div class="tgl" id="ntgA"></div><div class="tgft"><span id="ntgM"></span><span>Daftar bisa digulir</span></div><div class="tgg" id="ntgG"></div>
+<div class="tgch" id="ntgC"></div><div class="tgph"><h4 id="ntgH"></h4><div class="tgsp"><input id="ntgQ" placeholder="Cari nama siswa"><select id="ntgO"><option value="g">Selisih terbesar</option><option value="n">Nama</option><option value="k">Kelas</option></select><button type="button" class="btn" data-a="wa">Salin untuk WA</button></div></div><div class="tgl" id="ntgA"></div><div class="tgft"><span id="ntgM"></span><span>Daftar bisa digulir</span></div><div class="tgg" id="ntgG"></div><details class="tgcb"><summary>Cara membaca</summary><ul><li><b>Angka merah di chip</b>: jumlah siswa yang nilainya masih di bawah target pada episode yang dipilih. "Semua subtes" menghitung siswa yang belum capai di setidaknya satu subtes.</li><li><b>Tiap baris</b>: nama dan kelas, lalu <b>nilai / target</b> siswa di episode ini, lalu <b>kurang N</b> (jarak ke target; daftar diurut dari jarak terjauh).</li><li><b>Pil a/b</b>: siswa capai target a kali dari b episode yang dikerjakan. Hijau = sering capai (≥ 70%), kuning = 40–69%, merah = jarang (&lt; 40%). Riwayat per episode (titik) ada di tabel "Berapa kali capai target" di bawah.</li><li>Siswa yang belum mengerjakan episode ini tidak dihitung sebagai belum capai. Namanya ditulis terpisah di bawah daftar.</li></ul></details>
 <h3 style="margin-top:22px">Berapa kali capai target</h3><p class="note" id="ntgS2" style="margin:2px 0 12px"></p>
 <div class="tgt" id="ntgF"></div><div class="tw"><table id="ntgB"></table></div><div class="note" id="ntgN"></div></div>
 <p class="note" id="ndef"></p>
@@ -995,7 +999,7 @@ function nTgDraw(){
  if(cur>=0){const x=sub[cur];$('#ntgH').innerHTML=x.nm+' <small>'+esc(NSFN[cur])+'</small>';
   const L=x.miss.filter(m=>!q||nmOf(m.r).toLowerCase().includes(q));
   L.sort((a,b)=>so==='g'?b.g-a.g:so==='n'?nmOf(a.r).localeCompare(nmOf(b.r)):klOf(a.r).localeCompare(klOf(b.r))||nmOf(a.r).localeCompare(nmOf(b.r)));n=L.length;
-  h=L.map(m=>{const c=d.cnt(m.r,cur),s=D.stu[m.r.i];return `<div class="tgi" data-ni="${m.r.i}"><div><b>${esc(s.n)}</b><small>${esc(s.c||'-')}</small></div><div class="sc">${fm(m.v)}<em>kurang ${fm(m.g)}</em></div><div class="cn">Capai <b>${c.c}/${c.n}</b> ${d.dots(m.r,cur)}</div></div>`}).join('');
+  h=L.map(m=>{const c=d.cnt(m.r,cur),s=D.stu[m.r.i];const pc=c.n?c.c/c.n:0;return `<div class="tgi t1" data-ni="${m.r.i}"><div><b>${esc(s.n)}</b><small>${esc(s.c||'-')}</small></div><div class="sc">${fm(m.v)} <small>/ ${fm(m.r.tg[cur])}</small></div><div class="kg"><em>kurang ${fm(m.g)}</em><span class="tgp ${pc>=.7?'g':pc>=.4?'y':'r'}" title="Capai target ${c.c} kali dari ${c.n} episode yang dikerjakan">${c.c}/${c.n}</span></div></div>`}).join('');
   if(!x.miss.length)h='<div class="tgok">Semua yang mengerjakan sudah capai target</div>';
   $('#ntgG').innerHTML=x.skip.length?`Belum mengerjakan episode ini (${x.skip.length}): ${x.skip.map(r=>esc(nmOf(r))).join(', ')}`:'';
  }else{$('#ntgH').innerHTML='Semua subtes <small>urut dari yang belum capai di subtes terbanyak</small>';
