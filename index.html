@@ -548,6 +548,28 @@ html[data-lt] .rplk,html[data-lt] .rpl{background:linear-gradient(135deg,rgb(var
 .tgft{margin-top:8px;font-size:11px;opacity:.7;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
 #ntg .tgg{margin-top:8px;font-size:12px}
 .tgcb{margin-top:10px;font-size:12px;border-top:1px dashed rgba(128,128,128,.3);padding-top:8px}.tgcb summary{cursor:pointer;font-weight:700;opacity:.85}.tgcb ul{margin:8px 0 0;padding-left:18px;display:grid;gap:5px;opacity:.85}
+
+/* ===== Detail siswa: desain baru ===== */
+#nm{--sok:#34d399;--smid:#fbbf24;--sbad:#fb7185}
+html[data-lt] #nm{--sok:#15803d;--smid:#b45309;--sbad:#be123c}
+#nm .sok{color:var(--sok)}#nm .smid{color:var(--smid)}#nm .sbad{color:var(--sbad)}#nm .nok{color:var(--sok)}
+.nsum{border:1px solid rgba(128,128,128,.28);border-left:4px solid rgba(var(--ta,217,70,239),1);border-radius:14px;padding:12px 16px;margin-bottom:12px;background:rgba(128,128,128,.08)}
+.nsum p{margin:5px 0 0;font-size:13.5px;line-height:1.5}.nsum>b{font-size:13px}
+.nsp-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:10px;margin-bottom:12px}
+.nsp{border:1px solid rgba(128,128,128,.28);border-top:3px solid var(--sbad);border-radius:14px;padding:11px;background:rgba(128,128,128,.08);min-width:0}
+.nsp.st-ok{border-top-color:var(--sok)}.nsp.st-near{border-top-color:var(--smid)}.nsp.st-n{border-top-color:rgba(128,128,128,.4)}
+.nspn{display:flex;justify-content:space-between;align-items:center;font-weight:900;font-size:13px}.nspn em{font-style:normal;font-size:10px;font-weight:800;padding:2px 7px;border-radius:99px;color:#fff;background:var(--sbad)}
+.st-ok .nspn em{background:var(--sok)}.st-near .nspn em{background:var(--smid)}
+.nspv{font-size:24px;font-weight:900;margin:4px 0 2px}.nspv i{font-style:normal;font-size:12px;margin-left:4px}
+.nspb{height:7px;border-radius:99px;background:rgba(128,128,128,.25);overflow:hidden;margin:6px 0}.nspb u{display:block;height:100%;border-radius:99px;background:var(--sbad)}.st-ok .nspb u{background:var(--sok)}.st-near .nspb u{background:var(--smid)}
+.nspt{font-size:11px;display:flex;justify-content:space-between;gap:6px;opacity:.9}.nspt b{color:var(--sbad);white-space:nowrap}.st-ok .nspt b{color:var(--sok)}.st-near .nspt b{color:var(--smid)}
+.nspc{font-size:11px;margin-top:5px;opacity:.85}
+.npc{display:grid;gap:9px;padding:6px 2px}.npr{display:grid;grid-template-columns:42px 1fr 46px;gap:8px;align-items:center;font-size:12px}
+.npt{position:relative;height:16px;border-radius:99px;background:rgba(128,128,128,.22)}.npt u{display:block;height:100%;border-radius:99px;background:var(--sbad)}.npt u.ok{background:var(--sok)}.npt u.near{background:var(--smid)}
+.npt i{position:absolute;left:calc(100%/1.3);top:-3px;bottom:-3px;border-left:2px dashed currentColor;opacity:.7}
+.npr span{font-weight:800}
+.ncell{display:inline-block;min-width:44px;padding:2px 8px;border-radius:8px;font-weight:800}.ncell.ok{background:rgba(52,211,153,.18);color:var(--sok)}.ncell.bad{background:rgba(251,113,133,.16);color:var(--sbad)}
+.nspk{vertical-align:middle}
 /* ===== Motion pindah tab ===== */
 @keyframes tabIn{from{opacity:0;transform:translate3d(var(--dx,0px),12px,0) scale(.985)}to{opacity:1;transform:none}}
 @keyframes cardIn{from{opacity:0;transform:translateY(18px) scale(.965)}to{opacity:1;transform:none}}
@@ -1050,7 +1072,13 @@ function openN(i){
  const tgAvg=isU&&o.t&&o.t.some(x=>x!=null)?nmn(o.t):null;
  const cmp=last&&tgAvg!=null?nCmp(last.v,o.t):null;
  const bestEp=doneList.length?doneList.slice().sort((a,b)=>b.avg-a.avg)[0]:null;
+ const hasT=isU&&o.t&&o.t.some(x=>x!=null);
  const missText=missedList.length?'Belum dikerjakan: '+missedList.map(esc).join(', '):'Semua event selesai';
+ const missCls=missedList.length?'color:#fbbf24;font-weight:700':'font-weight:700';
+ const sp=(a,w,hh)=>{if(a.length<2)return '';const mx=Math.max.apply(null,a),mn=Math.min.apply(null,a),r=mx-mn||1,pts=a.map((v,q)=>[q*(w-6)/(a.length-1)+3,hh-3-(v-mn)/r*(hh-6)]);return `<svg class="nspk" width="${w}" height="${hh}"><polyline fill="none" stroke="#38bdf8" stroke-width="2.4" points="${pts.map(x=>x.join(',')).join(' ')}"/><circle cx="${pts[pts.length-1][0]}" cy="${pts[pts.length-1][1]}" r="3.2" fill="#38bdf8"/></svg>`};
+ const spb=(a,w,hh)=>{if(!a.length)return '';const mx=Math.max.apply(null,a),mn=Math.min.apply(null,a),r=mx-mn||1,bw=w/a.length;return `<svg class="nspk" width="${w}" height="${hh}">`+a.map((v,q)=>{const bh=6+(v-mn)/r*(hh-8);return `<rect x="${q*bw+2}" y="${hh-bh}" width="${bw-4}" height="${bh}" rx="3" fill="#22d3ee" opacity="${q===a.length-1?1:.45}"/>`}).join('')+'</svg>'};
+ const SG=(()=>{if(!hasT||!last)return null;const g=NSUB.map((nm,k)=>{const tv=o.t[k],cv=last.v[k],pv=prev?prev.v[k]:null;if(tv==null||cv==null)return {nm,k,tv,cv,pv,gap:null};let c=0,n=0;doneList.forEach(x=>{if(x.v[k]!=null){n++;if(x.v[k]>=tv)c++}});return {nm,k,tv,cv,pv,gap:Math.round(tv-cv),c,n,pct:Math.round(cv/tv*100)}});return g})();
+
  const diffBadge=diff==null?'':(Math.abs(diff)<(isU?.5:.05)?'<span style="color:#94a3b8;font-weight:800">–</span>':(diff>0?`<span style="color:#4ade80;font-weight:800">▲${nfx(diff,t2)}</span>`:`<span style="color:#f87171;font-weight:800">▼${nfx(-diff,t2)}</span>`));
 
  let h='';
@@ -1058,12 +1086,17 @@ function openN(i){
   h+=`<div class="note" style="margin:0 0 10px"><b>Jurusan impian:</b> ${o.j.map((x,k)=>x?(k+1)+'. '+esc(x):'').filter(Boolean).join(' &nbsp;|&nbsp; ')}</div>`;
  }
 
+ if(SG){const fr=SG.filter(x=>x.gap!=null&&x.gap>60).sort((a,b)=>b.gap-a.gap).slice(0,2),nr=SG.filter(x=>x.gap!=null&&x.gap>0&&x.gap<=60).sort((a,b)=>a.gap-b.gap).slice(0,2),ok=SG.filter(x=>x.gap!=null&&x.gap<=0),dn=SG.filter(x=>x.cv!=null&&x.pv!=null&&x.cv<x.pv).length,tot=SG.filter(x=>x.cv!=null&&x.pv!=null).length;
+  h+=`<div class="nsum"><b>Ringkasan ${esc(last.short)}</b>`+
+   `<p>Paling jauh dari target: ${fr.length?fr.map(x=>`<b class="sbad">${x.nm} (kurang ${fm(x.gap)})</b>`).join(' dan '):'-'}.</p>`+
+   `<p>Sudah dekat: ${nr.length?nr.map(x=>`<b class="smid">${x.nm} (kurang ${fm(x.gap)})</b>`).join(', '):'-'}. Sudah capai: ${ok.length?ok.map(x=>`<b class="sok">${x.nm}</b>`).join(', '):'-'}.</p>`+
+   (tot?`<p>Nilai turun dibanding episode lalu di <b>${dn} dari ${tot}</b> subtes.</p>`:'')+`</div>`}
  h+=`<div class="nkpis">`+
-  `<div class="nkpi"><span>Episode Selesai</span><b>${doneList.length} <small style="display:inline;font-size:12px;font-weight:600">/ ${ev.length} event</small></b><small style="color:#fbbf24;font-weight:700">${missText}</small></div>`+
-  `<div class="nkpi"><span>Rata-rata Terakhir</span><div style="display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;margin-top:3px"><b style="margin-top:0">${last?nfx(last.avg,t2):'–'}</b>${diffBadge}</div><small>${diff==null?'Belum ada pembanding':'vs episode lalu'}</small></div>`+
+  `<div class="nkpi"><span>Episode Selesai</span><b>${doneList.length} <small style="display:inline;font-size:12px;font-weight:600">/ ${ev.length} event</small></b><small class="${missedList.length?'':'nok'}" style="${missCls}">${missText}</small></div>`+
+  `<div class="nkpi"><span>Rata-rata Terakhir</span><div style="display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;margin-top:3px"><b style="margin-top:0">${last?nfx(last.avg,t2):'–'}</b>${diffBadge}</div><small>${diff==null?'Belum ada pembanding':'vs episode lalu'}${isU&&doneList.length>1?' &nbsp;'+sp(doneList.map(x=>x.avg),70,20):''}</small></div>`+
   (isU?`<div class="nkpi"><span>Target Rata-rata</span><b>${tgAvg!=null?fm(tgAvg):'–'}</b><small>${cmp?'Capaian '+cmp.p+'% (selisih '+(cmp.gap<=0?'+':'-')+fm(Math.abs(cmp.gap))+')':'Belum ada target'}</small></div>`
       :`<div class="nkpi"><span>Skor Tertinggi</span><b>${bestEp?nfx(bestEp.avg,t2):'–'}</b><small>${bestEp?esc(bestEp.short):'–'}</small></div>`)+
-  `<div class="nkpi"><span>Total Durasi</span><b>${ndur(doneList.reduce((a,x)=>a+x.dur,0))}</b><small>${isU?'Keluar tab: '+doneList.reduce((a,x)=>a+x.kt,0)+'x ('+ndur(doneList.reduce((a,x)=>a+x.kd,0))+')':'Rata-rata per episode selesai'}</small></div>`+
+  `<div class="nkpi"><span>Total Durasi</span><b>${ndur(doneList.reduce((a,x)=>a+x.dur,0))}</b><small>${isU?'Keluar tab: '+doneList.reduce((a,x)=>a+x.kt,0)+'x ('+ndur(doneList.reduce((a,x)=>a+x.kd,0))+') &nbsp;'+spb(doneList.map(x=>x.dur||0),80,22):'Rata-rata per episode selesai'}</small></div>`+
  `</div>`;
 
  if(doneList.length){
@@ -1081,7 +1114,9 @@ function openN(i){
    return {nm,idx,vals,curV,prvV,dSub,tgV};
   });
 
-  h+=`<div class="nsub-pills">`+subStats.map(st=>{
+  if(SG){h+=`<div class="nsp-row">`+SG.map(x=>{const st=x.gap==null?'n':x.gap<=0?'ok':x.gap<=60?'near':'far',lbl={ok:'Capai',near:'Dekat',far:'Jauh',n:''}[st],d=x.cv!=null&&x.pv!=null?x.cv-x.pv:null,dS=d==null||Math.abs(d)<.5?'':(d>0?`<i class="sok">▲${fm(Math.round(d))}</i>`:`<i class="sbad">▼${fm(Math.round(-d))}</i>`);
+   return `<div class="nsp st-${st}"><div class="nspn"><span>${esc(x.nm)}</span>${lbl?`<em>${lbl}</em>`:''}</div><div class="nspv">${x.cv!=null?fm(Math.round(x.cv)):'–'}${dS}</div>`+(x.tv!=null&&x.cv!=null?`<div class="nspb"><u style="width:${Math.min(100,x.pct)}%"></u></div><div class="nspt"><span>Target ${fm(x.tv)}</span><b>${x.gap>0?'kurang '+fm(x.gap):'+'+fm(-x.gap)}</b></div><div class="nspc">Capai <b>${x.c}/${x.n}</b> episode</div>`:`<div class="nspt"><span>${x.tv!=null?'Target '+fm(x.tv):'Belum ada target'}</span></div>`)+`</div>`}).join('')+`</div>`}
+  else h+=`<div class="nsub-pills">`+subStats.map(st=>{
    const dStr=st.dSub==null||Math.abs(st.dSub)<(isU?.5:.05)?'':(st.dSub>0?`<span class="nsub-dl" style="color:#4ade80">▲${nfx(st.dSub,t2)}</span>`:`<span class="nsub-dl" style="color:#f87171">▼${nfx(-st.dSub,t2)}</span>`);
    return `<div class="npill"><span class="nsub-name">${esc(st.nm)}</span><div class="nsub-val"><span class="nsub-score">${st.curV!=null?nfx(st.curV,t2):'–'}</span>${dStr}</div><span class="nsub-tg">${st.tgV!=null?'Target '+fm(st.tgV):(st.vals.length?'Avg '+nfx(nmn(st.vals),t2):'–')}</span></div>`;
   }).join('')+`</div>`;
@@ -1089,12 +1124,13 @@ function openN(i){
   // Baris 1: Grafik Tren Rata-rata per Periode + Grafik Perbandingan Antar Periode (Bar/Radar)
   h+=`<div class="ngrid2">`+
    `<div class="ncard"><h4>Tren Rata-rata per Periode <span>Garis putus = target</span></h4><div class="nch"><canvas id="nc_trend"></canvas></div></div>`+
-   `<div class="ncard"><h4>${isU?'Profil Subtes: Terakhir vs Target':'Perbandingan Mapel per Periode'} <span>${last?esc(last.short):''}</span></h4><div class="nch"><canvas id="nc_comp"></canvas></div></div>`+
+   (SG?`<div class="ncard"><h4>% dari target per subtes <span>${esc(last.short)} · garis 100% = target</span></h4><div class="npc">`+SG.filter(x=>x.gap!=null).sort((a,b)=>a.pct-b.pct).map(x=>`<div class="npr"><b>${esc(x.nm)}</b><div class="npt"><u class="${x.gap<=0?'ok':x.gap<=60?'near':'far'}" style="width:${Math.min(100,x.pct/1.3)}%"></u><i></i></div><span>${x.pct}%</span></div>`).join('')+`</div></div>`:`<div class="ncard"><h4>${isU?'Profil Subtes: Terakhir vs Target':'Perbandingan Mapel per Periode'} <span>${last?esc(last.short):''}</span></h4><div class="nch"><canvas id="nc_comp"></canvas></div></div>`)+
   `</div>`;
 
   // Baris 2: Grafik Detail Tiap Subtes Lintas Periode + Durasi & Keluar Tab
-  h+=`<div class="ngrid2">`+
-   `<div class="ncard"><h4>Pergerakan Tiap ${isU?'Subtes':'Mapel'} Lintas Periode</h4><div class="nch tall"><canvas id="nc_subs"></canvas></div></div>`+
+  if(isU)h+=`<div class="ncard" style="margin-bottom:12px"><h4>Pergerakan Tiap Subtes Lintas Periode <span>Klik nama subtes di bawah grafik untuk menyorot satu garis</span></h4><div class="nch tall"><canvas id="nc_subs"></canvas></div></div>`;
+  else h+=`<div class="ngrid2">`+
+   `<div class="ncard"><h4>Pergerakan Tiap Mapel Lintas Periode</h4><div class="nch tall"><canvas id="nc_subs"></canvas></div></div>`+
    `<div class="ncard"><h4>Durasi Pengerjaan per Periode <span>(menit)</span></h4><div class="nch tall"><canvas id="nc_dur"></canvas></div></div>`+
   `</div>`;
  }
@@ -1104,7 +1140,7 @@ function openN(i){
  const trA=k=>rpU(k)?` data-rp="${esc(rpU(k))}" class="rprow" title="Klik untuk membuka rapor"`:'';
  const rowsH=ev.map((e,k)=>{const r=o.rows[k];if(!r)return `<tr${trA(k)}><td>${esc(e[0])}</td><td colspan="${isU?12:5}" class="mu">Belum mengikuti</td>${rpC(k)}</tr>`;
   const ok=r.done&&r.v.some(x=>x!=null);
-  return `<tr${trA(k)}><td>${esc(e[0])}</td>${r.v.map(v=>`<td>${v==null||!r.done?'–':nfx(v,t2)}</td>`).join('')}<td><b>${ok?nfx(nmn(r.v),t2):'–'}</b></td><td>${ndur(r.dur)}</td>${isU?`<td>${r.kt?fm(r.kt):'–'}</td><td>${ndur(r.kd)}</td>`:''}<td>${r.done?'Selesai':'Belum selesai'}</td>${rpC(k)}</tr>`}).join('');
+  return `<tr${trA(k)}><td>${esc(e[0])}</td>${r.v.map((v,q)=>`<td>${v==null||!r.done?'–':(hasT&&o.t[q]!=null?`<span class="ncell ${v>=o.t[q]?'ok':'bad'}">${nfx(v,t2)}</span>`:nfx(v,t2))}</td>`).join('')}<td><b>${ok?nfx(nmn(r.v),t2):'–'}</b></td><td>${ndur(r.dur)}</td>${isU?`<td>${r.kt?fm(r.kt):'–'}</td><td>${ndur(r.kd)}</td>`:''}<td>${r.done?'Selesai':'Belum selesai'}</td>${rpC(k)}</tr>`}).join('');
  const tg=isU&&o.t&&o.t.some(x=>x!=null)?`<tr style="background:rgba(251,191,36,.10)"><td><b>Target</b></td>${o.t.map(x=>`<td>${x==null?'–':fm(x)}</td>`).join('')}<td><b>${fm(nmn(o.t))}</b></td><td colspan="${isU?5:4}"></td></tr>`:'';
  h+=`<div class="tw-nl"><table><thead><tr><th>Event</th>${isU?NSUB.map(n=>`<th>${n}</th>`).join(''):'<th>MAT</th><th>B.IND</th>'}<th>Rata-rata</th><th>Durasi</th>${isU?'<th>Keluar tab</th><th>Lama keluar tab</th>':''}<th>Status</th><th>Rapor</th></tr></thead><tbody>${rowsH}${tg}</tbody></table></div>`;
 
@@ -1184,6 +1220,7 @@ function openN(i){
    spanGaps:true
   }));
   nMk('nc_subs','line',{labels,datasets:subDs},{
+   plugins:{legend:{position:'bottom',labels:{boxWidth:10,font:{size:10.5},color:LG()},onClick:function(ev,it,lg){const c=lg.chart,k=it.datasetIndex;c._hi=c._hi===k?-1:k;c.data.datasets.forEach((d,q)=>{if(!d._c)d._c=d.borderColor;const on=c._hi<0||c._hi===q;d.borderColor=on?d._c:d._c+'26';d.backgroundColor=on?d._c:d._c+'26';d.borderWidth=c._hi===q?4:2;d.pointRadius=c._hi===q?5:3});c.update()}}},
    scales:{
     x:{ticks:{color:TC(),font:{size:10.5}},grid:{color:GC()}},
     y:Object.assign({ticks:{color:TC(),font:{size:10.5}},grid:{color:GC()}},isU?{suggestedMin:400}:{min:0,max:100})
