@@ -570,6 +570,8 @@ html[data-lt] #nm{--sok:#15803d;--smid:#b45309;--sbad:#be123c}
 .npr span{font-weight:800}
 .ncell{display:inline-block;min-width:44px;padding:2px 8px;border-radius:8px;font-weight:800}.ncell.ok{background:rgba(52,211,153,.18);color:var(--sok)}.ncell.bad{background:rgba(251,113,133,.16);color:var(--sbad)}
 .nspk{vertical-align:middle}
+.tw-nl thead tr.nlt th{font-size:11.5px;font-weight:700;text-transform:none;padding-top:3px;padding-bottom:7px;background:rgba(251,191,36,.16)!important;color:inherit;opacity:.95}
+.tw-nl thead tr.nlt th:first-child{color:#d97706}
 /* ===== Motion pindah tab ===== */
 @keyframes tabIn{from{opacity:0;transform:translate3d(var(--dx,0px),12px,0) scale(.985)}to{opacity:1;transform:none}}
 @keyframes cardIn{from{opacity:0;transform:translateY(18px) scale(.965)}to{opacity:1;transform:none}}
@@ -1141,8 +1143,9 @@ function openN(i){
  const rowsH=ev.map((e,k)=>{const r=o.rows[k];if(!r)return `<tr${trA(k)}><td>${esc(e[0])}</td><td colspan="${isU?12:5}" class="mu">Belum mengikuti</td>${rpC(k)}</tr>`;
   const ok=r.done&&r.v.some(x=>x!=null);
   return `<tr${trA(k)}><td>${esc(e[0])}</td>${r.v.map((v,q)=>`<td>${v==null||!r.done?'–':(hasT&&o.t[q]!=null?`<span class="ncell ${v>=o.t[q]?'ok':'bad'}">${nfx(v,t2)}</span>`:nfx(v,t2))}</td>`).join('')}<td><b>${ok?nfx(nmn(r.v),t2):'–'}</b></td><td>${ndur(r.dur)}</td>${isU?`<td>${r.kt?fm(r.kt):'–'}</td><td>${ndur(r.kd)}</td>`:''}<td>${r.done?'Selesai':'Belum selesai'}</td>${rpC(k)}</tr>`}).join('');
- const tg=isU&&o.t&&o.t.some(x=>x!=null)?`<tr style="background:rgba(251,191,36,.10)"><td><b>Target</b></td>${o.t.map(x=>`<td>${x==null?'–':fm(x)}</td>`).join('')}<td><b>${fm(nmn(o.t))}</b></td><td colspan="${isU?5:4}"></td></tr>`:'';
- h+=`<div class="tw-nl"><table><thead><tr><th>Event</th>${isU?NSUB.map(n=>`<th>${n}</th>`).join(''):'<th>MAT</th><th>B.IND</th>'}<th>Rata-rata</th><th>Durasi</th>${isU?'<th>Keluar tab</th><th>Lama keluar tab</th>':''}<th>Status</th><th>Rapor</th></tr></thead><tbody>${rowsH}${tg}</tbody></table></div>`;
+ const tg='';
+ const tgH=hasT?`<tr class="nlt"><th>Target</th>${o.t.map(x=>`<th>${x==null?'–':fm(x)}</th>`).join('')}<th>${fm(nmn(o.t))}</th><th colspan="5"></th></tr>`:'';
+ h+=`<div class="tw-nl"><table><thead><tr><th>Event</th>${isU?NSUB.map(n=>`<th>${n}</th>`).join(''):'<th>MAT</th><th>B.IND</th>'}<th>Rata-rata</th><th>Durasi</th>${isU?'<th>Keluar tab</th><th>Lama keluar tab</th>':''}<th>Status</th><th>Rapor</th></tr>${tgH}</thead><tbody>${rowsH}${tg}</tbody></table></div>`;
 
  $('#nmb').innerHTML=h;
  $('#nmb').onclick=e=>{if(e.target.closest('a'))return;const tr=e.target.closest('tr[data-rp]');if(tr)window.open(tr.dataset.rp,'_blank','noopener')};
