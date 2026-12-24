@@ -570,6 +570,15 @@ html[data-lt] #nm{--sok:#15803d;--smid:#b45309;--sbad:#be123c}
 .npr span{font-weight:800}
 .ncell{display:inline-block;min-width:44px;padding:2px 8px;border-radius:8px;font-weight:800}.ncell.ok{background:rgba(52,211,153,.18);color:var(--sok)}.ncell.bad{background:rgba(251,113,133,.16);color:var(--sbad)}
 .nspk{vertical-align:middle}
+.nep{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 10px;font-size:12px;font-weight:700}.nep>span{opacity:.75;margin-right:2px}
+.nep button{border:1px solid rgba(128,128,128,.32);background:rgba(128,128,128,.1);color:inherit;border-radius:99px;padding:5px 13px;font:700 12px inherit;cursor:pointer}
+.nep button.on{background:linear-gradient(135deg,rgb(var(--ta,217,70,239)),rgb(var(--tb,34,211,238)));border-color:transparent;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.3);cursor:default}
+.nmsw{display:flex;gap:4px;margin-left:12px;margin-right:auto;padding:3px;border-radius:99px;background:rgba(128,128,128,.18);align-self:center}
+.nmsw button,.nmsw span{border:0;background:transparent;color:inherit;font:700 12px inherit;padding:5px 13px;border-radius:99px;cursor:pointer;white-space:nowrap}
+.nmsw span{cursor:default;background:rgba(128,128,128,.14)}
+.nmsw button.on{background:linear-gradient(135deg,rgb(var(--ta,217,70,239)),rgb(var(--tb,34,211,238)));color:#fff;cursor:default;text-shadow:0 1px 2px rgba(0,0,0,.3)}
+.nmsw button:not(.on):hover{background:rgba(128,128,128,.28)}
+
 .tw-nl thead tr.nlt th{font-size:11.5px;font-weight:700;text-transform:none;padding-top:3px;padding-bottom:7px;background:rgba(251,191,36,.16)!important;color:inherit;opacity:.95}
 .tw-nl thead tr.nlt th:first-child{color:#d97706}
 /* ===== Motion pindah tab ===== */
@@ -650,7 +659,7 @@ html[data-lt] #nm{--sok:#15803d;--smid:#b45309;--sbad:#be123c}
 <textarea id="rmT" spellcheck="false" placeholder="Pilih siswa, month, dan week untuk menyusun pesan."></textarea>
 <div class="ra"><button class="btn" id="rmC">Salin teks</button><button class="btn wa" id="rmK">Kirim ke WhatsApp</button></div>
 </div></div>
-<div class="ov" id="nm" hidden><div class="rbox nbox"><div class="rh"><b id="nmt2"></b><button class="rx" id="nmx" aria-label="Tutup">&times;</button></div><div id="nmb"></div></div></div>
+<div class="ov" id="nm" hidden><div class="rbox nbox"><div class="rh"><b id="nmt2"></b><div class="nmsw" id="nmsw"></div><button class="rx" id="nmx" aria-label="Tutup">&times;</button></div><div id="nmb"></div></div></div>
 <div id="ld" hidden><div class="lbx"><div class="logo">BAHER</div><div id="lp">0%</div><div class="lbar"><i id="lb2"></i></div><p id="lt">Menghubungkan ke Google Sheets</p></div></div>
 <div id="toast" hidden></div>
 
@@ -1055,9 +1064,12 @@ function nMk(id,type,data,o){
 }
 function nDestroyCharts(){Object.keys(nchInst).forEach(k=>{nchInst[k].destroy();delete nchInst[k]})}
 
-function openN(i){
- const s=D.stu[i],t=ntk(s),t2=NS[t][i]?t:['u','m','s'].filter(k=>NS[k][i])[0]||t,o=NS[t2][i]||{rows:{}},ev=nEv(t2),isU=t2==='u';
- $('#nmt2').textContent=s.n+' · '+(s.c||'-')+' ('+NTL[t2]+')';
+let NMI=-1;
+function openN(i,tr,ep){
+ NMI=i;const kp=ep!=null?document.querySelector('#nm').scrollTop:0;
+ const s=D.stu[i],t=ntk(s),t2=tr&&NS[tr]&&NS[tr][i]?tr:NS[t][i]?t:['u','m','s'].filter(k=>NS[k][i])[0]||t,o=NS[t2][i]||{rows:{}},ev=nEv(t2),isU=t2==='u';
+ $('#nmt2').textContent=s.n+' · '+(s.c||'-');
+ {const av=['u','m','s'].filter(k=>NS[k][i]&&nEv(k).length);$('#nmsw').innerHTML=av.length>1?av.map(k=>`<button type="button" class="${k===t2?'on':''}" data-tk="${k}">${NTL[k]}</button>`).join(''):`<span>${NTL[t2]}</span>`}
  nDestroyCharts();
  if(!ev.length){$('#nmb').innerHTML='<div class="note">Belum ada data nilai untuk siswa ini.</div>';$('#nm').hidden=false;return}
 
@@ -1068,8 +1080,12 @@ function openN(i){
   if(r&&r.done&&r.v.some(x=>x!=null))doneList.push({k,lbl:e[0],short:'Ep '+(e[1]||(k+1)),avg:nmn(r.v),v:r.v,dur:r.dur||0,kt:r.kt||0,kd:r.kd||0});
   else missedList.push(e[1]?('Ep '+e[1]):e[0]);
  });
- const last=doneList.length?doneList[doneList.length-1]:null;
- const prev=doneList.length>1?doneList[doneList.length-2]:null;
+ let si=doneList.length-1;
+ if(ep!=null){const q=doneList.findIndex(x=>x.k===ep);if(q>=0)si=q}
+ else if(t2===NJ&&NF.e!==''){const q=doneList.findIndex(x=>x.k===+NF.e);if(q>=0)si=q}
+ const last=doneList.length?doneList[si]:null;
+ const prev=si>0?doneList[si-1]:null;
+ const isLatest=si===doneList.length-1;
  const diff=last&&prev?(last.avg-prev.avg):null;
  const tgAvg=isU&&o.t&&o.t.some(x=>x!=null)?nmn(o.t):null;
  const cmp=last&&tgAvg!=null?nCmp(last.v,o.t):null;
@@ -1088,6 +1104,7 @@ function openN(i){
   h+=`<div class="note" style="margin:0 0 10px"><b>Jurusan impian:</b> ${o.j.map((x,k)=>x?(k+1)+'. '+esc(x):'').filter(Boolean).join(' &nbsp;|&nbsp; ')}</div>`;
  }
 
+ if(doneList.length>1)h+=`<div class="nep"><span>Episode:</span>${doneList.map((x,q)=>`<button type="button" class="${q===si?'on':''}" data-ep="${x.k}">${esc(x.short)}</button>`).join('')}</div>`;
  if(SG){const fr=SG.filter(x=>x.gap!=null&&x.gap>60).sort((a,b)=>b.gap-a.gap).slice(0,2),nr=SG.filter(x=>x.gap!=null&&x.gap>0&&x.gap<=60).sort((a,b)=>a.gap-b.gap).slice(0,2),ok=SG.filter(x=>x.gap!=null&&x.gap<=0),dn=SG.filter(x=>x.cv!=null&&x.pv!=null&&x.cv<x.pv).length,tot=SG.filter(x=>x.cv!=null&&x.pv!=null).length;
   h+=`<div class="nsum"><b>Ringkasan ${esc(last.short)}</b>`+
    `<p>Paling jauh dari target: ${fr.length?fr.map(x=>`<b class="sbad">${x.nm} (kurang ${fm(x.gap)})</b>`).join(' dan '):'-'}.</p>`+
@@ -1095,7 +1112,7 @@ function openN(i){
    (tot?`<p>Nilai turun dibanding episode lalu di <b>${dn} dari ${tot}</b> subtes.</p>`:'')+`</div>`}
  h+=`<div class="nkpis">`+
   `<div class="nkpi"><span>Episode Selesai</span><b>${doneList.length} <small style="display:inline;font-size:12px;font-weight:600">/ ${ev.length} event</small></b><small class="${missedList.length?'':'nok'}" style="${missCls}">${missText}</small></div>`+
-  `<div class="nkpi"><span>Rata-rata Terakhir</span><div style="display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;margin-top:3px"><b style="margin-top:0">${last?nfx(last.avg,t2):'–'}</b>${diffBadge}</div><small>${diff==null?'Belum ada pembanding':'vs episode lalu'}${isU&&doneList.length>1?' &nbsp;'+sp(doneList.map(x=>x.avg),70,20):''}</small></div>`+
+  `<div class="nkpi"><span>${isLatest?'Rata-rata Terakhir':'Rata-rata '+esc(last.short)}</span><div style="display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;margin-top:3px"><b style="margin-top:0">${last?nfx(last.avg,t2):'–'}</b>${diffBadge}</div><small>${diff==null?'Belum ada pembanding':'vs episode lalu'}${isU&&doneList.length>1?' &nbsp;'+sp(doneList.map(x=>x.avg),70,20):''}</small></div>`+
   (isU?`<div class="nkpi"><span>Target Rata-rata</span><b>${tgAvg!=null?fm(tgAvg):'–'}</b><small>${cmp?'Capaian '+cmp.p+'% (selisih '+(cmp.gap<=0?'+':'-')+fm(Math.abs(cmp.gap))+')':'Belum ada target'}</small></div>`
       :`<div class="nkpi"><span>Skor Tertinggi</span><b>${bestEp?nfx(bestEp.avg,t2):'–'}</b><small>${bestEp?esc(bestEp.short):'–'}</small></div>`)+
   `<div class="nkpi"><span>Total Durasi</span><b>${ndur(doneList.reduce((a,x)=>a+x.dur,0))}</b><small>${isU?'Keluar tab: '+doneList.reduce((a,x)=>a+x.kt,0)+'x ('+ndur(doneList.reduce((a,x)=>a+x.kd,0))+') &nbsp;'+spb(doneList.map(x=>x.dur||0),80,22):'Rata-rata per episode selesai'}</small></div>`+
@@ -1148,8 +1165,10 @@ function openN(i){
  h+=`<div class="tw-nl"><table><thead><tr><th>Event</th>${isU?NSUB.map(n=>`<th>${n}</th>`).join(''):'<th>MAT</th><th>B.IND</th>'}<th>Rata-rata</th><th>Durasi</th>${isU?'<th>Keluar tab</th><th>Lama keluar tab</th>':''}<th>Status</th><th>Rapor</th></tr>${tgH}</thead><tbody>${rowsH}${tg}</tbody></table></div>`;
 
  $('#nmb').innerHTML=h;
+ $('#nmb').querySelectorAll('.nep button').forEach(b=>{b.onclick=()=>{if(!b.classList.contains('on'))openN(i,t2,+b.dataset.ep)}});
  $('#nmb').onclick=e=>{if(e.target.closest('a'))return;const tr=e.target.closest('tr[data-rp]');if(tr)window.open(tr.dataset.rp,'_blank','noopener')};
  $('#nm').hidden=false;
+ if(kp)document.querySelector('#nm').scrollTop=kp;
 
  if(doneList.length){
   const labels=doneList.map(x=>x.short);
@@ -1255,6 +1274,7 @@ if($('#nat'))$('#nat').onclick=e=>{const r=e.target.closest('[data-ni]');if(r&&r
 if($('#epcSw'))$('#epcSw').onclick=e=>{const b=e.target.closest('button');if(!b||!b.dataset.m)return;EPC_MODE=b.dataset.m;renderNl()};
 $('#nepc').onclick=e=>{const el=e.target.closest('[data-esub]');if(!el)return;const idx=+el.dataset.esub;EPC_SUB=(EPC_SUB===idx?-1:idx);renderNl()};
 const closeNm=()=>{nDestroyCharts();$('#nm').hidden=true};
+$('#nmsw').onclick=e=>{const b=e.target.closest('button[data-tk]');if(b&&!b.classList.contains('on'))openN(NMI,b.dataset.tk)};
 $('#nmx').onclick=closeNm;$('#nm').onclick=e=>{if(e.target===$('#nm'))closeNm()};
 
 /* ---------- profil siswa ---------- */
